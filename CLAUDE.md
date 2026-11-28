@@ -15,6 +15,10 @@ La propriétaire du projet n'est pas développeuse. Réponds-lui en français si
   - `style.css` : styles communs (palette en variables CSS en haut du fichier).
   - `produits.js` : collections et produits (la liste que la propriétaire modifie).
   - `site.js` : panier (gardé dans le navigateur, `localStorage`) et menu du téléphone.
+  - `compte.html` : « Mon compte » (inscription, connexion, mot de passe oublié) avec Supabase Auth.
+    Projet Supabase `le-salon-poudre` (id `jgsypsbkycjmmkykefqx`, région Paris). La clé publiable est dans la page, c'est normal.
+    Le prénom est stocké dans les métadonnées de l'utilisateur ; aucune table pour l'instant.
+  - `vendor/supabase.js` : bibliothèque supabase-js 2.45.4 copiée telle quelle (pas de CDN, pas de npm).
 - Le paiement en ligne n'est pas encore branché : le bouton « Passer au paiement » de `panier.html` est désactivé en attendant un compte de paiement (Stripe ou Shopify) au nom de la propriétaire.
 - Polices Google Fonts : **Cormorant Garamond** (titres) et **Jost** (texte).
 - Garde cette simplicité. N'ajoute pas de framework ni d'outil de build sans le demander d'abord.
