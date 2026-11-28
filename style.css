@@ -65,7 +65,7 @@ img{max-width:100%;display:block}
 /* Ornement doré */
 .orn{display:flex;align-items:center;justify-content:center;gap:18px}
 .orn h1,.orn h2{margin:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:44px;color:var(--bordeaux);text-align:center}
-.orn-img{flex:0 1 180px;width:180px;min-width:0;height:auto}
+.orn-img{flex:0 1 120px;width:120px;min-width:0;height:auto}
 .orn-img.inverse{transform:scaleX(-1)}
 
 /* Bandeau rassurance */
@@ -132,7 +132,7 @@ footer a{color:var(--rose-pale)}footer a:hover{color:#FFF}
   .hero h1{font-size:40px}
   .orn{gap:10px}
   .orn h1,.orn h2{font-size:34px;white-space:nowrap}
-  .orn-img{flex-basis:70px;width:70px}
+  .orn-img{flex-basis:52px;width:52px}
   .wrap{padding:0 20px}
   .story-in{padding:56px 20px}
   .story-photo img{height:340px}
