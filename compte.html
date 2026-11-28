@@ -138,11 +138,13 @@ const SUPABASE_CLE = "sb_publishable_rZQ7docaRcwd2Ry4a7X6dA_9qdnA8gg";
       <form class="form" data-action="inscription">
         ${msg}
         <label>Prénom<input type="text" name="prenom" autocomplete="given-name" required maxlength="60"></label>
+        <label>Nom<input type="text" name="nom" autocomplete="family-name" required maxlength="60"></label>
         <label>Adresse e-mail<input type="email" name="email" autocomplete="email" required></label>
-        <label>Mot de passe<input type="password" name="mdp" autocomplete="new-password" required minlength="8"></label>
-        <p class="aide">8 caractères minimum.</p>
+        <label>Mot de passe<input type="password" name="mdp" autocomplete="new-password" required minlength="8"><span class="aide">8 caractères minimum.</span></label>
+        <!-- Liens à relier aux pages légales quand elles seront créées -->
+        <label class="case"><input type="checkbox" name="accord" required><span>J'accepte les <a href="#">conditions d'utilisation</a> et la <a href="#">politique de confidentialité</a>.</span></label>
         <button class="btn" type="submit">Créer mon compte</button>
-        <p class="aide">Vos informations servent uniquement à gérer votre compte et vos commandes.</p>
+        <button type="button" class="lien-texte" data-vue="connexion">Déjà un compte ? Se connecter</button>
       </form>`,
     oubli: (msg = "") => `
       <form class="form" data-action="oubli">
@@ -203,11 +205,11 @@ const SUPABASE_CLE = "sb_publishable_rZQ7docaRcwd2Ry4a7X6dA_9qdnA8gg";
       } else if (f.dataset.action === "inscription") {
         const { data, error } = await sb.auth.signUp({
           email: d.email, password: d.mdp,
-          options: { data: { prenom: d.prenom.trim() }, emailRedirectTo: retour },
+          options: { data: { prenom: d.prenom.trim(), nom: d.nom.trim(), conditions_acceptees_le: new Date().toISOString() }, emailRedirectTo: retour },
         });
         if (error) throw error;
         if (data.session) montrer("espace", data.user);
-        else montrer("connexion", message("ok", "Votre compte est créé. Un e-mail de confirmation vient de vous être envoyé : cliquez sur le lien qu'il contient, puis connectez-vous."));
+        else montrer("connexion", message("ok", "Votre compte est créé. Un e-mail de confirmation vient de vous être envoyé à " + d.email + " : cliquez sur le lien qu'il contient pour activer votre compte, puis connectez-vous."));
       } else if (f.dataset.action === "oubli") {
         const { error } = await sb.auth.resetPasswordForEmail(d.email, { redirectTo: retour });
         if (error) throw error;
@@ -229,10 +231,15 @@ const SUPABASE_CLE = "sb_publishable_rZQ7docaRcwd2Ry4a7X6dA_9qdnA8gg";
   sb.auth.onAuthStateChange((event, session) => {
     if (event === "PASSWORD_RECOVERY") { recuperation = true; montrer("nouveau"); }
   });
+  /* Retour depuis le lien de confirmation reçu par e-mail */
+  const confirmation = /type=signup/.test(location.hash);
 
   sb.auth.getSession().then(({ data }) => {
     if (recuperation) return;
-    if (data.session) montrer("espace", data.session.user); else montrer("connexion");
+    if (data.session) {
+      montrer("espace", data.session.user);
+      if (confirmation) zone.querySelector(".espace h2").insertAdjacentHTML("afterend", message("ok", "Votre adresse e-mail est confirmée. Bienvenue !"));
+    } else montrer("connexion");
   }).catch(() => montrer("connexion"));
 })();
 </script>
