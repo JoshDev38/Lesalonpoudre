@@ -64,8 +64,9 @@ img{max-width:100%;display:block}
 
 /* Ornement doré */
 .orn{display:flex;align-items:center;justify-content:center;gap:18px}
-.orn h2{margin:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:44px;color:var(--bordeaux);text-align:center}
-.orn svg{flex:0 1 170px;height:44px}
+.orn h1,.orn h2{margin:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:44px;color:var(--bordeaux);text-align:center}
+.orn-img{flex:0 1 180px;width:180px;min-width:0;height:auto}
+.orn-img.inverse{transform:scaleX(-1)}
 
 /* Bandeau rassurance */
 .reassure{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 56px;padding:22px 32px;border-bottom:1px solid var(--bordure)}
@@ -129,8 +130,9 @@ footer a{color:var(--rose-pale)}footer a:hover{color:#FFF}
   .hero::after{content:"";display:block;height:260px;background:url('images/banniere.webp') no-repeat right center / cover}
   .hero-text{width:auto;margin:0;padding:36px 20px 24px}
   .hero h1{font-size:40px}
-  .orn h2{font-size:34px}
-  .orn svg{flex-basis:74px;height:34px}
+  .orn{gap:10px}
+  .orn h1,.orn h2{font-size:34px;white-space:nowrap}
+  .orn-img{flex-basis:70px;width:70px}
   .wrap{padding:0 20px}
   .story-in{padding:56px 20px}
   .story-photo img{height:340px}
