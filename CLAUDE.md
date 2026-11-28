@@ -1,0 +1,60 @@
+# Le Salon Poudré : instructions pour Claude
+
+## Le projet
+
+Site vitrine de **Le Salon Poudré**, une micro-entreprise de papeterie (vente surtout aux particuliers).
+Produits au lancement : **carnet de recettes**, **carnet de budget**, **bloc-notes**.
+Les ventes se font sur **TikTok Shop**. Le site ne prend pas de paiement : chaque bouton « Acheter » renvoie vers la fiche TikTok Shop du produit.
+
+La propriétaire du projet n'est pas développeuse. Réponds-lui en français simple, sans jargon, et explique ce qui change visuellement plutôt que dans le code.
+
+## Stack
+
+- Site statique : un seul `index.html` (HTML et CSS en ligne), sans framework, sans build, sans dépendance npm.
+- Polices Google Fonts : **Cormorant Garamond** (titres) et **Jost** (texte).
+- Garde cette simplicité. N'ajoute pas de framework ni d'outil de build sans le demander d'abord.
+
+## Mise en ligne
+
+- Dépôt GitHub : `JoshDev38/Lesalonpoudre`, branche `main`.
+- Hébergement Vercel : projet `le-salon-poudre` (équipe `josh-dev3`), relié au dépôt.
+- **Chaque push sur `main` publie le site en production** sur https://le-salon-poudre.vercel.app.
+  Vérifie donc le rendu (ordinateur et téléphone) avant de pousser, et ne pousse pas sur `main` sans accord.
+
+## Charte graphique : vintage romantique, rose poudré
+
+| Rôle | Couleur |
+|---|---|
+| Fond principal | `#FBF3F0` |
+| Fond de section / cartes photo | `#F3E2DF` |
+| Rose poudré (placeholders, bordures) | `#EFD8D5`, `#D9B5B5`, `#EAD5D1` |
+| Accent bordeaux (boutons, liens) | `#7A3B47` (survol `#5A2833`) |
+| Texte principal | `#4A2E34` |
+| Rose secondaire (surtitres) | `#9A5A65` / `#8A4A55` |
+| Pied de page | fond `#4A2E34`, texte `#F6E6E2` |
+
+- Titres en Cormorant Garamond (500 à 600, italique pour les mots mis en valeur), texte en Jost.
+- Boutons en pilule (`border-radius: 999px`), photo principale en arche, séparateurs fins avec un losange.
+- Pas d'emoji, pas de dégradés. Contraste du texte d'au moins 4.5:1.
+- Le site doit rester lisible sur téléphone (mises en page en `flex-wrap`).
+
+## Contenu à compléter
+
+Les textes entre crochets dans `index.html` attendent les vraies informations :
+`[VOTRE PRIX]`, `[LIEN TIKTOK SHOP]`, `[LIEN TIKTOK]`, `[@votrecompte]`, `[VOTRE EMAIL]`, `[Votre prénom]`, ainsi que le texte de « Notre histoire ».
+Le logo et les photos sont des cadres roses avec une étiquette, en attendant les vrais fichiers.
+
+Règles :
+- N'invente jamais de prix, d'avis clients, de chiffres, de caractéristiques produit ni de mentions comme « fabriqué en France ». S'il manque une information, laisse un placeholder entre crochets et demande-la.
+- Mets les images dans un dossier `images/`, optimisées pour le web (WebP ou JPG compressé, largeur max ~1600 px), avec un texte `alt` descriptif en français.
+
+## Mentions obligatoires (France)
+
+Les liens « Mentions légales », « Conditions générales de vente » et « Livraison et retours » du pied de page pointent pour l'instant vers `#`. Avant le lancement, il faudra créer ces pages : mentions légales avec le SIRET de la micro-entreprise, l'hébergeur (Vercel) et le contact. Demande les informations à la propriétaire, ne les invente pas.
+
+## Idées pour la suite
+
+- Ajouter le logo, les photos et les vrais liens.
+- Créer les pages légales.
+- Brancher un nom de domaine (par exemple lesalonpoudre.fr) sur Vercel.
+- Plus tard, si besoin : vente directe sur le site (Shopify ou Stripe).
