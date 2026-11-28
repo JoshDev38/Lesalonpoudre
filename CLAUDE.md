@@ -4,13 +4,18 @@
 
 Site vitrine de **Le Salon Poudré**, une micro-entreprise de papeterie (vente surtout aux particuliers).
 Produits au lancement : **carnet de recettes**, **carnet de budget**, **bloc-notes**.
-Les ventes se font sur **TikTok Shop**. Le site ne prend pas de paiement : chaque bouton « Acheter » renvoie vers la fiche TikTok Shop du produit.
+Les ventes se font sur **TikTok Shop**. Le site a un panier, mais ne prend pas encore de paiement : chaque produit garde aussi un lien vers sa fiche TikTok Shop.
 
 La propriétaire du projet n'est pas développeuse. Réponds-lui en français simple, sans jargon, et explique ce qui change visuellement plutôt que dans le code.
 
 ## Stack
 
-- Site statique : un seul `index.html` (HTML et CSS en ligne), sans framework, sans build, sans dépendance npm.
+- Site statique, sans framework, sans build, sans dépendance npm :
+  - `index.html` : page d'accueil ; `panier.html` : page « Mon panier ».
+  - `style.css` : styles communs (palette en variables CSS en haut du fichier).
+  - `produits.js` : collections et produits (la liste que la propriétaire modifie).
+  - `site.js` : panier (gardé dans le navigateur, `localStorage`) et menu du téléphone.
+- Le paiement en ligne n'est pas encore branché : le bouton « Passer au paiement » de `panier.html` est désactivé en attendant un compte de paiement (Stripe ou Shopify) au nom de la propriétaire.
 - Polices Google Fonts : **Cormorant Garamond** (titres) et **Jost** (texte).
 - Garde cette simplicité. N'ajoute pas de framework ni d'outil de build sans le demander d'abord.
 

@@ -7,139 +7,7 @@
 <meta name="description" content="Carnets et papeterie romantique aux tons poudrés. Disponibles sur TikTok Shop.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=Jost:wght@400;500&amp;display=swap" rel="stylesheet">
-<style>
-:root{
-/* =====================================================================
-   PALETTE DU SITE (couleurs d'origine : rose poudré et bordeaux)
-   Pour changer une couleur, modifiez son code ici : tout le site suit.
-   ===================================================================== */
-  --bordeaux:#7A3B47;
-  --bordeaux-survol:#5A2833;
-  --texte:#4A2E34;
-  --fond:#FBF3F0;
-  --fond-banniere:#F7E6E2;
-  --rose-pale:#F6E6E2;
-  --rose-poudre:#F3E2DF;
-  --bordure:#EAD5D1;
-  --rose-moyen:#D9B5B5;
-  --vieux-rose:#B9707C;
-  --surtitre:#8A4A55;
-  --dore:#C9A56B;
-  --separation:#6B4850;
-}
-/* Palette ivoire testée puis écartée (pour mémoire) :
-  bordeaux #9B586B, survol #804456, texte #594A48, fond #FAF7F2,
-  bannière #F5E9E9, rose pâle #F3E8E5, rose poudré #EDE0D5, bordure #E5D2D1,
-  rose moyen #D9A5B1, vieux rose #B77F8D, doré #C5A675, séparation #8E7476
-*/
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--fond);color:var(--texte);font-family:'Jost',sans-serif}
-a{color:var(--bordeaux)}a:hover{color:var(--bordeaux-survol)}
-img{max-width:100%;display:block}
-.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
-.serif{font-family:'Cormorant Garamond',serif}
-
-/* Boutons */
-.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;background:var(--bordeaux);color:#FFF;padding:13px 28px;border-radius:999px;font-size:16px;letter-spacing:.02em;border:0;cursor:pointer;font-family:inherit;transition:background .2s}
-.btn:hover{background:var(--bordeaux-survol);color:#FFF}
-
-/* En-tête : zone du logo */
-.top{position:relative;background:var(--fond);border-bottom:1px solid var(--bordure);overflow:hidden}
-.corner{position:absolute;top:0;height:100%;width:auto;pointer-events:none}
-.corner.l{left:0}.corner.r{right:0}
-.head{position:relative;display:flex;justify-content:center;padding:14px 32px 12px}
-.logo{display:block;text-decoration:none}
-.logo img{height:200px;width:auto}
-
-/* Barre de navigation (fixe au défilement) */
-.bar{position:sticky;top:0;z-index:50;background:var(--fond);border-bottom:1px solid var(--bordure)}
-.bar-in{padding:0 32px;height:60px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
-.menu{grid-column:2;display:flex;gap:56px}
-.menu a{position:relative;text-decoration:none;color:var(--texte);font-size:15px;letter-spacing:.12em;text-transform:uppercase;padding:8px 2px;transition:color .25s}
-.menu a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--vieux-rose);transform:scaleX(0);transition:transform .3s ease}
-.menu a:hover{color:var(--bordeaux)}
-.menu a:hover::after,.menu a.on::after{transform:scaleX(1)}
-.icons{grid-column:3;justify-self:end;display:flex;align-items:center;gap:22px}
-.icons .panier{gap:8px;text-decoration:none;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--texte)}
-.icons .panier:hover{color:var(--bordeaux);transform:none}
-.icons a,.burger{display:flex;align-items:center;justify-content:center;color:var(--bordeaux);background:none;border:0;padding:4px;cursor:pointer;transition:color .25s,transform .25s}
-.icons a:hover,.burger:hover{color:var(--bordeaux-survol);transform:translateY(-1px)}
-.burger{display:none;grid-column:1;justify-self:start}
-
-/* Bannière */
-.hero{position:relative;background:var(--fond-banniere) url('images/banniere.webp') no-repeat right center / auto 100%;min-height:440px;display:flex;align-items:center}
-.hero-text{position:relative;width:min(38%,470px);margin-left:max(24px,calc(50% - 600px));display:flex;flex-direction:column;align-items:center;text-align:center;gap:26px;padding:48px 16px}
-.hero h1{margin:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:52px;line-height:1.08;color:var(--bordeaux)}
-
-/* Ornement doré */
-.orn{display:flex;align-items:center;justify-content:center;gap:18px}
-.orn h2{margin:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:44px;color:var(--bordeaux);text-align:center}
-.orn svg{flex:0 1 170px;height:22px}
-
-/* Bandeau rassurance */
-.reassure{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 56px;padding:22px 32px;border-bottom:1px solid var(--bordure)}
-.reassure div{display:flex;align-items:center;gap:14px;font-size:14px;line-height:1.35}
-.reassure svg{flex:none;color:var(--bordeaux)}
-
-/* Collections */
-.section{padding:44px 0}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:28px}
-.col{text-decoration:none;color:var(--texte);background:var(--rose-pale);border-radius:14px;overflow:hidden;border:1px solid var(--bordure);cursor:pointer;font:inherit;padding:0;text-align:left;transition:transform .2s,box-shadow .2s}
-.col:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(122,59,71,.12)}
-.col.on{border-color:var(--vieux-rose);box-shadow:0 0 0 1px var(--vieux-rose)}
-.col img{width:100%;aspect-ratio:16/9;object-fit:cover}
-.col span{display:flex;justify-content:center;align-items:center;gap:8px;padding:14px;font-size:18px}
-
-/* Produits */
-.filter-info{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:14px;font-size:15px;min-height:24px}
-.filter-info button{background:none;border:0;color:var(--bordeaux);text-decoration:underline;cursor:pointer;font:inherit}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px;margin-top:22px}
-.card{background:#FFF;border:1px solid var(--bordure);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.card img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--rose-poudre)}
-.card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
-.card .cat{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--surtitre)}
-.card h3{margin:0;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:26px;line-height:1.1}
-.card p{margin:0;font-size:15px;line-height:1.55;flex:1}
-.card-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
-.card-foot .btn{padding:10px 20px;font-size:14px}
-.empty{grid-column:1/-1;text-align:center;padding:40px 20px;background:var(--rose-pale);border-radius:14px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:28px;color:var(--bordeaux)}
-
-/* Histoire */
-.story{background:var(--rose-poudre);margin-top:44px}
-.story-in{display:flex;flex-wrap:wrap;align-items:center;gap:56px;padding:72px 32px}
-.story-photo{flex:1 1 320px;padding:12px;border:1px solid var(--rose-moyen);border-radius:200px 200px 12px 12px}
-.story-photo img{width:100%;height:420px;object-fit:cover;border-radius:190px 190px 6px 6px}
-.story-text{flex:1 1 420px;display:flex;flex-direction:column;gap:20px}
-.kicker{margin:0;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--surtitre)}
-
-footer{background:var(--texte);color:var(--rose-pale)}
-footer a{color:var(--rose-pale)}footer a:hover{color:#FFF}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px;padding:56px 32px 32px}
-.foot > div{flex:1 1 200px;display:flex;flex-direction:column;gap:10px;font-size:15px}
-.foot strong{font-weight:500;letter-spacing:.1em;text-transform:uppercase;font-size:13px}
-
-@media (max-width:860px){
-  .head{padding:10px 20px 8px}
-  .corner{height:100px}
-  .logo img{height:150px}
-  .bar-in{padding:0 14px;height:54px}
-  .burger{display:flex}
-  .icons{gap:12px}
-  .menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:center;gap:4px;background:var(--fond);border-bottom:1px solid var(--bordure);padding:10px 0 16px}
-  .menu.open{display:flex}
-  .menu a{padding:10px 4px}
-  .hero{flex-direction:column;align-items:stretch;background-image:none;min-height:0}
-  .hero::after{content:"";display:block;height:260px;background:url('images/banniere.webp') no-repeat right center / cover}
-  .hero-text{width:auto;margin:0;padding:36px 20px 24px}
-  .hero h1{font-size:40px}
-  .orn h2{font-size:34px}
-  .orn svg{flex-basis:50px}
-  .wrap{padding:0 20px}
-  .story-in{padding:56px 20px}
-  .story-photo img{height:340px}
-}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -174,9 +42,9 @@ footer a{color:var(--rose-pale)}footer a:hover{color:#FFF}
       <a href="#contact" data-cible="contact">Contact</a>
     </nav>
     <div class="icons">
-      <a href="[LIEN TIKTOK SHOP]" class="panier" aria-label="Mon panier : notre boutique TikTok Shop">
+      <a href="panier.html" class="panier">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-        <span>Mon panier</span>
+        <span>Mon panier <span class="nb-panier" id="nb-panier"></span></span>
       </a>
     </div>
   </div>
@@ -279,48 +147,9 @@ footer a{color:var(--rose-pale)}footer a:hover{color:#FFF}
   <div class="wrap" style="padding-top:20px;padding-bottom:32px;border-top:1px solid var(--separation);font-size:13px">© 2026 Le Salon Poudré</div>
 </footer>
 
+<script src="produits.js"></script>
+<script src="site.js"></script>
 <script>
-/* =====================================================================
-   VOS COLLECTIONS ET VOS PRODUITS
-   Pour ajouter un produit : copiez un bloc { ... }, collez-le à la suite
-   et changez les textes. Pour retirer un produit : supprimez son bloc.
-   "collection" doit reprendre exactement un nom de la liste COLLECTIONS.
-   Une collection sans produit affiche « Bientôt disponible ».
-   ===================================================================== */
-const COLLECTIONS = [
-  { nom: "Carnets",          photo: "images/collection-1.webp" },
-  { nom: "Papeterie",        photo: "images/collection-2.webp" },
-  { nom: "Accessoires",      photo: "images/collection-3.webp" },
-  { nom: "Coffrets cadeaux", photo: "images/collection-4.webp" },
-];
-
-const PRODUITS = [
-  {
-    nom: "Carnet de recettes",
-    collection: "Carnets",
-    description: "Des pages prêtes à remplir pour noter et transmettre vos recettes préférées.",
-    prix: "[VOTRE PRIX]",
-    photo: "images/produit-1.webp",
-    lien: "[LIEN TIKTOK SHOP]",
-  },
-  {
-    nom: "Carnet de budget",
-    collection: "Carnets",
-    description: "Pour suivre vos dépenses, vos économies et vos objectifs, mois après mois.",
-    prix: "[VOTRE PRIX]",
-    photo: "images/produit-4.webp",
-    lien: "[LIEN TIKTOK SHOP]",
-  },
-  {
-    nom: "Bloc-notes",
-    collection: "Papeterie",
-    description: "Pour les listes, les idées et les petits mots du quotidien.",
-    prix: "[VOTRE PRIX]",
-    photo: "images/produit-2.webp",
-    lien: "[LIEN TIKTOK SHOP]",
-  },
-];
-/* ===================== fin de la partie à modifier ===================== */
 
 (function () {
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -351,7 +180,8 @@ const PRODUITS = [
           <span class="cat">${esc(p.collection)}</span>
           <h3>${esc(p.nom)}</h3>
           <p>${esc(p.description)}</p>
-          <div class="card-foot"><span style="font-size:18px;font-weight:500">${esc(p.prix)} €</span><a href="${esc(p.lien)}" class="btn">Acheter</a></div>
+          <div class="card-foot"><span style="font-size:18px;font-weight:500">${esc(affichePrix(p))}</span><button type="button" class="btn" data-ajout="${esc(p.id)}">Ajouter au panier</button></div>
+          <a class="lien-tiktok" href="${esc(p.lien)}">ou commander sur TikTok Shop</a>
         </div>
       </article>`).join("") : `<div class="empty">Bientôt disponible</div>`;
   }
@@ -362,22 +192,18 @@ const PRODUITS = [
     if (!depuisMenu) document.getElementById("nouveautes").scrollIntoView({ behavior: "smooth" });
   }
 
-  /* Menu hamburger (téléphone) */
-  const menu = document.getElementById("menu");
-  const burger = document.getElementById("burger");
-  burger.onclick = () => {
-    const ouvert = menu.classList.toggle("open");
-    burger.setAttribute("aria-expanded", ouvert);
-    burger.setAttribute("aria-label", ouvert ? "Fermer le menu" : "Ouvrir le menu");
-  };
-  menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
-    menu.classList.remove("open");
-    burger.setAttribute("aria-expanded", "false");
-    burger.setAttribute("aria-label", "Ouvrir le menu");
-  }));
+  /* Ajout au panier */
+  cards.addEventListener("click", e => {
+    const b = e.target.closest("[data-ajout]");
+    if (!b) return;
+    ajouterAuPanier(b.dataset.ajout);
+    b.textContent = "Ajouté au panier";
+    clearTimeout(b._t);
+    b._t = setTimeout(() => { b.textContent = "Ajouter au panier"; }, 1600);
+  });
 
   /* Rubrique active selon la partie de la page affichée */
-  const liens = [...menu.querySelectorAll("a")];
+  const liens = [...document.querySelectorAll("#menu a")];
   const bar = document.getElementById("bar");
   function rubriqueActive() {
     const haut = bar.getBoundingClientRect().bottom + 40;

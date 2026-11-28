@@ -1,0 +1,48 @@
+/* Fichier partagé par la page d'accueil et la page Mon panier */
+
+/* =====================================================================
+   VOS COLLECTIONS ET VOS PRODUITS
+   Pour ajouter un produit : copiez un bloc { ... }, collez-le à la suite
+   et changez les textes. Pour retirer un produit : supprimez son bloc.
+   "collection" doit reprendre exactement un nom de la liste COLLECTIONS.
+   Une collection sans produit affiche « Bientôt disponible ».
+   "id" : un nom court et unique, sans espace ni accent (sert au panier).
+   "prix" : écrivez un nombre avec un point, par exemple 12.90
+   ===================================================================== */
+const COLLECTIONS = [
+  { nom: "Carnets",          photo: "images/collection-1.webp" },
+  { nom: "Papeterie",        photo: "images/collection-2.webp" },
+  { nom: "Accessoires",      photo: "images/collection-3.webp" },
+  { nom: "Coffrets cadeaux", photo: "images/collection-4.webp" },
+];
+
+const PRODUITS = [
+  {
+    id: "carnet-recettes",
+    nom: "Carnet de recettes",
+    collection: "Carnets",
+    description: "Des pages prêtes à remplir pour noter et transmettre vos recettes préférées.",
+    prix: "[VOTRE PRIX]",
+    photo: "images/produit-1.webp",
+    lien: "[LIEN TIKTOK SHOP]", // fiche du produit sur TikTok Shop
+  },
+  {
+    id: "carnet-budget",
+    nom: "Carnet de budget",
+    collection: "Carnets",
+    description: "Pour suivre vos dépenses, vos économies et vos objectifs, mois après mois.",
+    prix: "[VOTRE PRIX]",
+    photo: "images/produit-4.webp",
+    lien: "[LIEN TIKTOK SHOP]", // fiche du produit sur TikTok Shop
+  },
+  {
+    id: "bloc-notes",
+    nom: "Bloc-notes",
+    collection: "Papeterie",
+    description: "Pour les listes, les idées et les petits mots du quotidien.",
+    prix: "[VOTRE PRIX]",
+    photo: "images/produit-2.webp",
+    lien: "[LIEN TIKTOK SHOP]", // fiche du produit sur TikTok Shop
+  },
+];
+/* ===================== fin de la partie à modifier ===================== */
