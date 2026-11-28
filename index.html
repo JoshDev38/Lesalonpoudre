@@ -24,16 +24,13 @@ img{max-width:100%;display:block}
 .top{position:relative;background:#FBF3F0}
 .corner{position:absolute;top:0;height:200px;width:auto;pointer-events:none}
 .corner.l{left:0}.corner.r{right:0}
-.head{position:relative;display:flex;flex-direction:column;align-items:center;padding:22px 32px 0}
-.logo{position:relative;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#7A3B47;padding:18px 46px 14px;border:1.5px solid #D9A8AE;border-radius:46% / 50%;background:#FBF3F0;box-shadow:0 0 0 5px #FBF3F0,0 0 0 6px #EAD5D1}
-.logo .le{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:28px;line-height:.8;color:#9A5A65}
-.logo .name{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:46px;line-height:1;color:#7A3B47}
-.logo .sub{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#8A4A55;margin-top:6px;padding-top:5px;border-top:1px solid #D9A8AE}
-.logo .bow{position:absolute;top:-14px;left:50%;transform:translateX(-50%)}
+.head{position:relative;display:flex;flex-direction:column;align-items:center;padding:14px 32px 0}
+.logo{display:block;text-decoration:none}
+.logo img{height:200px;width:auto}
 .head-icons{position:absolute;right:max(32px,calc(50% - 360px));top:72px;display:flex;gap:20px}
 .head-icons a{display:flex;color:#4A2E34}
 .head-icons a:hover{color:#7A3B47}
-.nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 44px;padding:26px 16px 16px;font-size:16px;position:relative}
+.nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 44px;padding:14px 16px 16px;font-size:16px;position:relative}
 .nav a{text-decoration:none;color:#4A2E34;padding:0 8px 8px;border-bottom:2px solid transparent}
 .nav a:hover,.nav a.on{color:#7A3B47;border-bottom-color:#B9707C}
 
@@ -92,8 +89,7 @@ footer a{color:#F6E6E2}footer a:hover{color:#FFF}
 @media (max-width:860px){
   .corner{height:110px}
   .head-icons{position:static;margin-top:16px}
-  .logo{padding:14px 30px 12px}
-  .logo .name{font-size:36px}
+  .logo img{height:150px}
   .nav{gap:6px 18px;font-size:15px}
   .hero{flex-direction:column;align-items:stretch;background-image:none;min-height:0}
   .hero::after{content:"";display:block;height:260px;background:url('images/banniere.webp') no-repeat right center / cover}
@@ -123,12 +119,8 @@ footer a{color:#F6E6E2}footer a:hover{color:#FFF}
   <img class="corner r" src="images/fleurs-droite.webp" alt="" aria-hidden="true">
 
   <header class="head">
-    <!-- Logo provisoire en texte : sera remplacé par le vrai fichier -->
     <a href="#accueil" class="logo" aria-label="Le Salon Poudré, accueil">
-      <svg class="bow" width="54" height="28" viewBox="0 0 54 28" aria-hidden="true"><path d="M27 12C20 2 6 0 5 8s12 9 22 4zM27 12c7-10 21-12 22-4s-12 9-22 4z" fill="#F2CFCF" stroke="#C9858F" stroke-width="1.2"/><path d="M25 13l-7 13M29 13l7 13" stroke="#C9858F" stroke-width="2.4" stroke-linecap="round"/><circle cx="27" cy="12" r="3.4" fill="#E9B7BC" stroke="#C9858F" stroke-width="1.2"/></svg>
-      <span class="le">Le</span>
-      <span class="name">Salon Poudré</span>
-      <span class="sub">Papeterie romantique</span>
+      <img src="images/logo.webp" width="640" height="635" alt="Logo Le Salon Poudré, Maison Cassie : nom écrit en lettres calligraphiées dans un cadre rose, avec un nœud et des roses">
     </a>
     <div class="head-icons">
       <a href="[LIEN TIKTOK]" aria-label="Notre compte TikTok">
