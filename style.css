@@ -99,11 +99,12 @@ img{max-width:100%;display:block}
 .empty{grid-column:1/-1;text-align:center;padding:40px 20px;background:var(--rose-pale);border-radius:14px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:28px;color:var(--bordeaux)}
 
 /* Histoire */
-.story{position:relative;background:var(--rose-poudre);margin-top:44px;overflow:hidden}
-.story-photo{position:absolute;inset:0}
-.story-photo img{width:100%;height:100%;object-fit:cover;object-position:left center}
-.story-in{max-width:none;position:relative;display:flex;justify-content:flex-start;align-items:stretch;min-height:596px;padding:0}
-.story-text{flex:0 1 460px;display:flex;flex-direction:column;justify-content:center;gap:20px;background:rgba(251,243,240,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-right:1px solid rgba(255,255,255,.6);padding:56px clamp(28px,4vw,64px)}
+.story{background:var(--rose-poudre);margin-top:44px}
+.story-row{display:flex;align-items:stretch}
+.story-text{flex:0 0 clamp(320px,30vw,460px);display:flex;flex-direction:column;justify-content:center;gap:18px;padding:48px clamp(24px,3.5vw,56px)}
+.story-text h2{font-size:clamp(32px,2.8vw,46px)!important}
+.story-photo{flex:1 1 0;min-width:0;display:flex;align-items:center}
+.story-photo img{width:100%;height:auto}
 .kicker{margin:0;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--surtitre)}
 
 footer{background:var(--texte);color:var(--rose-pale)}
@@ -138,10 +139,8 @@ footer a{color:var(--rose-pale)}footer a:hover{color:#FFF}
   .orn h1,.orn h2{font-size:34px;white-space:nowrap}
   .orn-img{flex-basis:52px;width:52px}
   .wrap{padding:0 20px}
-  .story-photo{position:static}
-  .story-photo img{height:260px;object-position:35% center}
-  .story-in{min-height:0;padding:0 20px 48px;margin-top:-40px}
-  .story-text{flex-basis:auto;padding:28px 22px;border:1px solid var(--bordure);border-radius:14px;background:rgba(255,255,255,.92)}
+  .story-row{flex-direction:column-reverse}
+  .story-text{flex-basis:auto;padding:32px 20px 48px}
 }
 
 /* Badge du panier dans la barre */
