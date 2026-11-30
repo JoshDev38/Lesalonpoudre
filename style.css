@@ -61,7 +61,7 @@ img{max-width:100%;display:block}
 .hero{position:relative;background:var(--fond-banniere);display:flex;align-items:center}
 .hero-img{flex:1 1 0;min-width:0;align-self:stretch;display:flex;align-items:center}
 .hero-img img{width:100%;height:auto;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 14%);mask-image:linear-gradient(to right,transparent 0,#000 14%)}
-.hero-text{position:relative;flex:0 0 min(36%,460px);margin-left:clamp(24px,3vw,56px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px;padding:32px 16px}
+.hero-text{position:relative;flex:0 0 min(36%,460px);margin-left:max(24px,calc(50% - 600px));left:calc(clamp(24px,3vw,56px) - max(24px,calc(50% - 600px)));display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px;padding:32px 16px}
 .hero h1{margin:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:52px;line-height:1.08;color:var(--bordeaux)}
 
 /* Ornement doré */
@@ -132,7 +132,7 @@ footer a{color:var(--rose-pale)}footer a:hover{color:#FFF}
   .menu a{padding:10px 4px}
   .hero{flex-direction:column;align-items:stretch;background-image:none;min-height:0;aspect-ratio:auto}
   .hero-img img{-webkit-mask-image:none;mask-image:none}
-  .hero-text{width:auto;margin:0;padding:36px 20px 24px}
+  .hero-text{width:auto;margin:0;left:0;padding:36px 20px 24px}
   .hero h1{font-size:40px}
   .orn{gap:10px}
   .orn h1,.orn h2{font-size:34px;white-space:nowrap}
