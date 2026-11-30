@@ -58,7 +58,7 @@ img{max-width:100%;display:block}
 .burger{display:none;grid-column:1;justify-self:start}
 
 /* Bannière */
-.hero{position:relative;background:var(--fond-banniere) url('images/salon.webp') no-repeat center / 100% auto;aspect-ratio:3/2;display:flex;align-items:center}
+.hero{position:relative;background:var(--fond-banniere) url('images/salon.webp') no-repeat right center / auto 100%;min-height:500px;display:flex;align-items:center}
 .hero-text{position:relative;width:min(38%,470px);margin-left:max(24px,calc(50% - 600px));display:flex;flex-direction:column;align-items:center;text-align:center;gap:26px;padding:48px 16px}
 .hero h1{margin:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:52px;line-height:1.08;color:var(--bordeaux)}
 
