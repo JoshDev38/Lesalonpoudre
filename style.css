@@ -99,11 +99,11 @@ img{max-width:100%;display:block}
 .empty{grid-column:1/-1;text-align:center;padding:40px 20px;background:var(--rose-pale);border-radius:14px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:28px;color:var(--bordeaux)}
 
 /* Histoire */
-.story{background:var(--rose-poudre);margin-top:44px}
-.story-in{display:flex;flex-wrap:wrap;align-items:center;gap:56px;padding:72px 32px}
-.story-photo{flex:1 1 320px;padding:12px;border:1px solid var(--rose-moyen);border-radius:200px 200px 12px 12px}
-.story-photo img{width:100%;height:420px;object-fit:cover;border-radius:190px 190px 6px 6px}
-.story-text{flex:1 1 420px;display:flex;flex-direction:column;gap:20px}
+.story{position:relative;background:var(--rose-poudre);margin-top:44px;overflow:hidden}
+.story-photo{position:absolute;inset:0}
+.story-photo img{width:100%;height:100%;object-fit:cover}
+.story-in{position:relative;display:flex;justify-content:flex-end;align-items:center;min-height:560px;padding:64px 32px}
+.story-text{flex:0 1 500px;display:flex;flex-direction:column;gap:20px;background:var(--fond);border:1px solid var(--bordure);border-radius:14px;padding:40px}
 .kicker{margin:0;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--surtitre)}
 
 footer{background:var(--texte);color:var(--rose-pale)}
@@ -138,8 +138,10 @@ footer a{color:var(--rose-pale)}footer a:hover{color:#FFF}
   .orn h1,.orn h2{font-size:34px;white-space:nowrap}
   .orn-img{flex-basis:52px;width:52px}
   .wrap{padding:0 20px}
-  .story-in{padding:56px 20px}
-  .story-photo img{height:340px}
+  .story-photo{position:static}
+  .story-photo img{height:280px}
+  .story-in{min-height:0;padding:0 20px;margin-top:-48px;margin-bottom:48px}
+  .story-text{padding:28px 22px}
 }
 
 /* Badge du panier dans la barre */
