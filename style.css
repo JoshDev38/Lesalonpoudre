@@ -102,8 +102,8 @@ img{max-width:100%;display:block}
 .story{position:relative;background:var(--rose-poudre);margin-top:44px;overflow:hidden}
 .story-photo{position:absolute;inset:0}
 .story-photo img{width:100%;height:100%;object-fit:cover;object-position:left center}
-.story-in{position:relative;display:flex;justify-content:flex-start;align-items:center;padding:72px 32px}
-.story-text{flex:0 1 380px;display:flex;flex-direction:column;gap:20px;background:rgba(255,255,255,.92);border:1px solid var(--bordure);border-radius:14px;padding:36px 34px;box-shadow:0 12px 36px rgba(74,46,52,.12)}
+.story-in{max-width:none;position:relative;display:flex;justify-content:flex-start;align-items:stretch;min-height:596px;padding:0}
+.story-text{flex:0 1 460px;display:flex;flex-direction:column;justify-content:center;gap:20px;background:rgba(251,243,240,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-right:1px solid rgba(255,255,255,.6);padding:56px clamp(28px,4vw,64px)}
 .kicker{margin:0;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--surtitre)}
 
 footer{background:var(--texte);color:var(--rose-pale)}
@@ -141,7 +141,7 @@ footer a{color:var(--rose-pale)}footer a:hover{color:#FFF}
   .story-photo{position:static}
   .story-photo img{height:260px;object-position:35% center}
   .story-in{min-height:0;padding:0 20px 48px;margin-top:-40px}
-  .story-text{padding:28px 22px}
+  .story-text{flex-basis:auto;padding:28px 22px;border:1px solid var(--bordure);border-radius:14px;background:rgba(255,255,255,.92)}
 }
 
 /* Badge du panier dans la barre */
