@@ -99,10 +99,11 @@ img{max-width:100%;display:block}
 .empty{grid-column:1/-1;text-align:center;padding:40px 20px;background:var(--rose-pale);border-radius:14px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:28px;color:var(--bordeaux)}
 
 /* Histoire */
-.story{position:relative;background:var(--rose-poudre);margin-top:44px}
-.story-photo img{width:100%;height:auto}
-.story-in{position:relative;display:flex;justify-content:center;padding:56px 32px 64px}
-.story-text{flex:0 1 640px;display:flex;flex-direction:column;gap:20px;background:var(--fond);border:1px solid var(--bordure);border-radius:14px;padding:40px}
+.story{position:relative;background:var(--rose-poudre);margin-top:44px;overflow:hidden}
+.story-photo{position:absolute;inset:0}
+.story-photo img{width:100%;height:100%;object-fit:cover;object-position:left center}
+.story-in{max-width:none;position:relative;display:flex;justify-content:flex-end;align-items:center;min-height:clamp(560px,58vw,960px);padding:56px clamp(20px,2.5vw,48px)}
+.story-text{flex:0 1 380px;display:flex;flex-direction:column;gap:20px;background:rgba(255,255,255,.92);border:1px solid var(--bordure);border-radius:14px;padding:36px 34px;box-shadow:0 12px 36px rgba(74,46,52,.12)}
 .kicker{margin:0;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--surtitre)}
 
 footer{background:var(--texte);color:var(--rose-pale)}
@@ -137,7 +138,9 @@ footer a{color:var(--rose-pale)}footer a:hover{color:#FFF}
   .orn h1,.orn h2{font-size:34px;white-space:nowrap}
   .orn-img{flex-basis:52px;width:52px}
   .wrap{padding:0 20px}
-  .story-in{padding:32px 20px 48px}
+  .story-photo{position:static}
+  .story-photo img{height:300px;object-position:30% center}
+  .story-in{min-height:0;padding:0 20px 48px;margin-top:-40px}
   .story-text{padding:28px 22px}
 }
 
