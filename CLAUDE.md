@@ -17,7 +17,8 @@ La propriétaire du projet n'est pas développeuse. Réponds-lui en français si
   - `site.js` : panier (gardé dans le navigateur, `localStorage`) et menu du téléphone.
   - `compte.html` : « Mon compte » (inscription, connexion, mot de passe oublié) avec Supabase Auth.
     Projet Supabase `le-salon-poudre` (id `jgsypsbkycjmmkykefqx`, région Paris). La clé publiable est dans la page, c'est normal.
-    Le prénom est stocké dans les métadonnées de l'utilisateur ; aucune table pour l'instant.
+    Prénom, nom et date d'acceptation des conditions sont stockés dans les métadonnées de l'utilisateur ; aucune table pour l'instant.
+    E-mails envoyés via Resend (SMTP), domaine lesalonpoudre.com vérifié chez Resend.
   - `vendor/supabase.js` : bibliothèque supabase-js 2.45.4 copiée telle quelle (pas de CDN, pas de npm).
 - Le paiement en ligne n'est pas encore branché : le bouton « Passer au paiement » de `panier.html` est désactivé en attendant un compte de paiement (Stripe ou Shopify) au nom de la propriétaire.
 - Polices Google Fonts : **Cormorant Garamond** (titres) et **Jost** (texte).
@@ -27,7 +28,8 @@ La propriétaire du projet n'est pas développeuse. Réponds-lui en français si
 
 - Dépôt GitHub : `JoshDev38/Lesalonpoudre`, branche `main`.
 - Hébergement Vercel : projet `le-salon-poudre` (équipe `josh-dev3`), relié au dépôt.
-- **Chaque push sur `main` publie le site en production** sur https://le-salon-poudre.vercel.app.
+- Nom de domaine : **lesalonpoudre.com** (acheté chez Cloudflare, DNS gérés chez Cloudflare, enregistrements en « DNS only »). `www.lesalonpoudre.com` redirige vers `lesalonpoudre.com`.
+- **Chaque push sur `main` publie le site en production** sur https://lesalonpoudre.com (et https://le-salon-poudre.vercel.app).
   Vérifie donc le rendu (ordinateur et téléphone) avant de pousser, et ne pousse pas sur `main` sans accord.
 
 ## Charte graphique : vintage romantique, rose poudré
@@ -65,5 +67,4 @@ Les liens « Mentions légales », « Conditions générales de vente » et « L
 
 - Ajouter le logo, les photos et les vrais liens.
 - Créer les pages légales.
-- Brancher un nom de domaine (par exemple lesalonpoudre.fr) sur Vercel.
 - Plus tard, si besoin : vente directe sur le site (Shopify ou Stripe).
