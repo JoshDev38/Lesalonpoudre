@@ -61,7 +61,7 @@ img{max-width:100%;display:block}
 .hero{position:relative;background:var(--fond-banniere);display:flex;align-items:center}
 .hero-img{flex:1 1 0;min-width:0;align-self:stretch;display:flex;align-items:center}
 .hero-img img{width:100%;height:auto;-webkit-mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.08) 8%,rgba(0,0,0,.3) 18%,rgba(0,0,0,.65) 28%,rgba(0,0,0,.9) 36%,#000 42%);mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.08) 8%,rgba(0,0,0,.3) 18%,rgba(0,0,0,.65) 28%,rgba(0,0,0,.9) 36%,#000 42%)}
-.hero-text{position:relative;z-index:1;flex:0 0 min(36%,460px);margin-left:max(24px,calc(50% - 600px));margin-right:-8%;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:24px;padding:32px 16px}
+.hero-text{position:relative;z-index:1;flex:0 0 min(36%,460px);margin-left:max(24px,calc(50% - 600px));margin-right:-8%;left:calc(clamp(16px,2vw,40px) - max(24px,calc(50% - 600px)));display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px;padding:32px 16px}
 .hero h1{margin:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:52px;line-height:1.08;color:var(--bordeaux)}
 
 /* Ornement doré */
@@ -132,7 +132,7 @@ footer a{color:var(--rose-pale)}footer a:hover{color:#FFF}
   .menu a{padding:10px 4px}
   .hero{flex-direction:column;align-items:stretch;background-image:none;min-height:0;aspect-ratio:auto}
   .hero-img img{-webkit-mask-image:none;mask-image:none}
-  .hero-text{width:auto;margin:0;padding:36px 20px 24px;align-items:center;text-align:center}
+  .hero-text{width:auto;margin:0;left:0;padding:36px 20px 24px;align-items:center;text-align:center}
   .hero h1{font-size:40px}
   .orn{gap:10px}
   .orn h1,.orn h2{font-size:34px;white-space:nowrap}
