@@ -139,7 +139,7 @@ footer a{color:var(--rose-pale)}footer a:hover{color:#FFF}
   .orn-img{flex-basis:52px;width:52px}
   .wrap{padding:0 20px}
   .story-photo{position:static}
-  .story-photo img{height:300px;object-position:30% center}
+  .story-photo img{height:260px;object-position:35% center}
   .story-in{min-height:0;padding:0 20px 48px;margin-top:-40px}
   .story-text{padding:28px 22px}
 }
