@@ -101,10 +101,14 @@ img{max-width:100%;display:block}
 /* Histoire */
 .story{background:var(--rose-poudre);margin-top:44px}
 .story-row{display:flex;align-items:stretch}
-.story-text{flex:0 0 clamp(320px,30vw,460px);display:flex;flex-direction:column;justify-content:center;gap:18px;padding:48px clamp(24px,3.5vw,56px)}
+.story-text{flex:0 0 clamp(360px,36vw,560px);display:flex;flex-direction:column;justify-content:center;gap:18px;padding:48px clamp(24px,3.5vw,56px)}
 .story-text h2{font-size:clamp(32px,2.8vw,46px)!important}
-.story-photo{flex:1 1 0;min-width:0;display:flex;align-items:center}
-.story-photo img{width:100%;height:auto}
+.story-body{display:flex;flex-direction:column;gap:12px;font-size:16px;line-height:1.7}
+.story-body p{margin:0}
+.story-body p:first-child{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;line-height:1.35;color:var(--bordeaux)}
+.story-sep{display:block;width:9px;height:9px;margin:6px 0;transform:rotate(45deg);border:1px solid var(--vieux-rose)}
+.story-photo{flex:1 1 0;min-width:0;display:flex;align-items:flex-start;padding-top:48px}
+.story-photo img{width:100%;height:auto;position:sticky;top:96px}
 .kicker{margin:0;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--surtitre)}
 
 footer{background:var(--texte);color:var(--rose-pale)}
@@ -140,6 +144,8 @@ footer a{color:var(--rose-pale)}footer a:hover{color:#FFF}
   .orn-img{flex-basis:52px;width:52px}
   .wrap{padding:0 20px}
   .story-row{flex-direction:column-reverse}
+  .story-photo{padding-top:0}
+  .story-photo img{position:static}
   .story-text{flex-basis:auto;padding:32px 20px 48px}
 }
 
