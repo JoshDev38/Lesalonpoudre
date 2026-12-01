@@ -11,7 +11,7 @@ La propriétaire du projet n'est pas développeuse. Réponds-lui en français si
 ## Stack
 
 - Site statique, sans framework, sans build, sans dépendance npm :
-  - `index.html` : page d'accueil ; `panier.html` : page « Mon panier ».
+  - `index.html` : page d'accueil ; `histoire.html` : page « Mon histoire » (texte de la créatrice) ; `panier.html` : page « Mon panier ».
   - `style.css` : styles communs (palette en variables CSS en haut du fichier).
   - `produits.js` : collections et produits (la liste que la propriétaire modifie).
   - `site.js` : panier (gardé dans le navigateur, `localStorage`) et menu du téléphone.
@@ -52,7 +52,7 @@ La propriétaire du projet n'est pas développeuse. Réponds-lui en français si
 ## Contenu à compléter
 
 Les textes entre crochets dans `index.html` attendent les vraies informations :
-`[VOTRE PRIX]`, `[LIEN TIKTOK SHOP]`, `[LIEN TIKTOK]`, `[@votrecompte]`, `[VOTRE EMAIL]`, `[Votre prénom]`, ainsi que le texte de « Notre histoire ».
+`[VOTRE PRIX]`, `[LIEN TIKTOK SHOP]`, `[LIEN TIKTOK]`, `[@votrecompte]`, `[VOTRE EMAIL]`.
 Le logo et les photos sont des cadres roses avec une étiquette, en attendant les vrais fichiers.
 
 Règles :
