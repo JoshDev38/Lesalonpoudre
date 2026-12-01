@@ -107,14 +107,12 @@ img{max-width:100%;display:block}
 .story-body{display:flex;flex-direction:column;gap:12px;font-size:16px;line-height:1.7}
 .story-body p{margin:0}
 .story-body p:first-child{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;line-height:1.35;color:var(--bordeaux)}
-.story-sep{display:block;width:9px;height:9px;margin:6px 0;transform:rotate(45deg);border:1px solid var(--vieux-rose)}
 .histoire-photo{width:100%;height:auto}
 .histoire-texte{max-width:720px;margin:0 auto;padding:48px 24px 80px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px}
 .histoire-texte h2{margin:0;font-weight:500;font-size:clamp(28px,3vw,38px);line-height:1.15}
 .histoire-texte h2 em{color:var(--bordeaux)}
 .histoire-texte .story-body{text-align:left;font-size:17px;line-height:1.8;gap:16px}
 .histoire-texte .story-body p:first-child{text-align:center;font-size:26px;margin-bottom:6px}
-.histoire-texte .story-sep{align-self:center;margin:10px 0}
 .signature{margin:8px 0 4px;font-style:italic;font-size:30px;color:var(--bordeaux)}
 .kicker{margin:0;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--surtitre)}
 
