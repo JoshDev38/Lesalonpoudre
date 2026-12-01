@@ -111,6 +111,23 @@ img{max-width:100%;display:block}
 .story-teaser .wrap{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:720px}
 .teaser-phrase{margin:0 0 10px;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:clamp(30px,3.4vw,42px);line-height:1.15;color:var(--bordeaux)}
 .teaser-texte{margin:0 0 8px;font-size:17px;line-height:1.7}
+/* Pages d'information (livraison, légal) */
+.info-texte{max-width:760px;margin:0 auto;padding:56px 24px 88px;display:flex;flex-direction:column;gap:36px}
+.info-sommaire{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;font-size:14px;letter-spacing:.06em}
+.info-texte section{display:flex;flex-direction:column;gap:14px;scroll-margin-top:84px}
+.info-texte h2{margin:0;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:30px;line-height:1.2;color:var(--texte);padding-bottom:8px;border-bottom:1px solid var(--bordure)}
+.info-texte p,.info-texte li{margin:0;font-size:16px;line-height:1.75}
+.info-texte ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.info-texte .note{font-size:14px;color:var(--separation)}
+.info-table{width:100%;border-collapse:collapse;background:#FFF;border:1px solid var(--bordure);border-radius:12px;overflow:hidden;font-size:15px}
+.info-table caption{text-align:left;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--surtitre);padding-bottom:8px}
+.info-table th,.info-table td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--bordure);line-height:1.5}
+.info-table thead th{background:var(--rose-pale);font-weight:500}
+.info-table tbody th{font-weight:500}
+.info-table tbody th span{font-weight:400;font-size:13px;color:var(--separation)}
+.info-table tr:last-child>*{border-bottom:0}
+.info-contact{background:var(--rose-pale);border-radius:14px;padding:24px 28px;text-align:center}
+.info-contact h2{border:0;padding:0}
 /* Page Mon histoire */
 .story-body{display:flex;flex-direction:column;gap:12px;font-size:16px;line-height:1.7}
 .story-body p{margin:0}
@@ -158,6 +175,9 @@ footer a{color:var(--rose-pale)}footer a:hover{color:#FFF}
   .wrap{padding:0 20px}
   .story-teaser{padding:48px 0}
   .histoire-texte{padding:32px 20px 56px}
+  .info-texte{padding:36px 16px 64px;gap:28px}
+  .info-table{font-size:14px}
+  .info-table th,.info-table td{padding:10px 10px}
 }
 
 /* Badge du panier dans la barre */

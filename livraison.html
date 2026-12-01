@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Livraison et retours — Le Salon Poudré</title>
+<meta name="description" content="Livraison en France et en Europe, expédition sous 48 à 72 h ouvrées, retours sous 14 jours : toutes les informations du Salon Poudré.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=Jost:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="top">
+  <img class="corner l" src="images/fleurs-gauche.webp" alt="" aria-hidden="true">
+  <img class="corner r" src="images/fleurs-droite.webp" alt="" aria-hidden="true">
+  <header class="head">
+    <a href="index.html" class="logo" aria-label="Le Salon Poudré, accueil">
+      <img src="images/logo.webp" width="640" height="635" alt="Logo Le Salon Poudré, Maison Cassie : nom écrit en lettres calligraphiées dans un cadre rose, avec un nœud et des roses">
+    </a>
+  </header>
+</div>
+
+<div class="bar" id="bar">
+  <div class="bar-in">
+    <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="menu" id="menu" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="index.html#collections">Boutique</a>
+      <a href="histoire.html">Mon histoire</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="icons">
+      <a href="compte.html" class="lien-barre compte" aria-label="Mon compte">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-4 4.2-6 7.5-6s6.3 2 7.5 6"/></svg>
+        <span>Mon compte</span>
+      </a>
+      <a href="panier.html" class="lien-barre panier">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span>Mon panier <span class="nb-panier" id="nb-panier"></span></span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<main class="info-page">
+  <article class="info-texte">
+    <div class="orn">
+      <img class="orn-img" src="images/ornement.webp" width="640" height="157" alt="" aria-hidden="true">
+      <h1>Livraison et retours</h1>
+      <img class="orn-img inverse" src="images/ornement.webp" width="640" height="157" alt="" aria-hidden="true">
+    </div>
+
+    <nav class="info-sommaire" aria-label="Sur cette page">
+      <a href="#preparation">Préparation</a>
+      <a href="#livraison">Modes de livraison</a>
+      <a href="#retours">Retours</a>
+      <a href="#incident">Colis abîmé ou perdu</a>
+    </nav>
+
+    <section id="preparation">
+      <h2>Préparation de votre commande</h2>
+      <p>Chaque commande est préparée avec soin, du lundi au vendredi, hors jours fériés.</p>
+      <p>Votre colis est expédié <strong>sous 48 à 72 h ouvrées</strong> après votre commande. Une commande passée le week-end est prise en compte le lundi suivant.</p>
+      <table class="info-table">
+        <caption>Date d’expédition au plus tard</caption>
+        <thead><tr><th scope="col">Commande passée le</th><th scope="col">Expédiée au plus tard le</th></tr></thead>
+        <tbody>
+          <tr><td>Lundi</td><td>Jeudi</td></tr>
+          <tr><td>Mardi</td><td>Vendredi</td></tr>
+          <tr><td>Mercredi</td><td>Lundi suivant</td></tr>
+          <tr><td>Jeudi</td><td>Mardi suivant</td></tr>
+          <tr><td>Vendredi</td><td>Mercredi suivant</td></tr>
+          <tr><td>Samedi ou dimanche</td><td>Jeudi suivant</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Si un jour férié tombe pendant cette période, l’expédition est décalée d’un jour.</p>
+    </section>
+
+    <section id="livraison">
+      <h2>Modes et frais de livraison</h2>
+      <p>Nous livrons en <strong>France métropolitaine</strong> et en <strong>Europe</strong> [liste des pays à préciser].</p>
+      <table class="info-table">
+        <thead><tr><th scope="col">Mode de livraison</th><th scope="col">France métropolitaine</th><th scope="col">Europe</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Point relais<br><span>Mondial Relay ou Chronopost Shop2Shop</span></th><td>[TARIF] €<br><strong>Offerte dès 35 € d’achat</strong></td><td>[TARIF] €</td></tr>
+          <tr><th scope="row">À domicile<br><span>Colissimo</span></th><td>[TARIF] €</td><td>[TARIF] €</td></tr>
+        </tbody>
+      </table>
+      <p>Délais de transport indicatifs, après expédition : [délais à préciser pour chaque transporteur].</p>
+      <p>[Un numéro de suivi vous est envoyé par e-mail dès l’expédition de votre colis. — à confirmer]</p>
+    </section>
+
+    <section id="retours">
+      <h2>Retours et droit de rétractation</h2>
+      <p>Vous disposez de <strong>14 jours à compter de la réception de votre colis</strong> pour changer d’avis et nous retourner un article, sans avoir à vous justifier.</p>
+      <ol>
+        <li>Prévenez-nous par e-mail à <a href="mailto:[VOTRE EMAIL]">[VOTRE EMAIL]</a> en indiquant votre numéro de commande et les articles concernés. Nous vous communiquons alors l’adresse de retour.</li>
+        <li>Renvoyez les articles dans les 14 jours qui suivent votre message, neufs, non utilisés et dans leur emballage d’origine.</li>
+        <li>Les frais de renvoi du colis sont à votre charge. Nous vous conseillons un envoi suivi.</li>
+      </ol>
+      <p>Dès réception et vérification des articles, nous vous remboursons le prix des articles et les frais de livraison initiaux (sur la base du mode de livraison le moins cher proposé), dans un délai de 14 jours au plus, avec le moyen de paiement utilisé lors de votre commande.</p>
+    </section>
+
+    <section id="incident">
+      <h2>Colis abîmé ou perdu</h2>
+      <p>Votre carnet est arrivé abîmé, ou votre colis ne vous est jamais parvenu ? Écrivez-nous à <a href="mailto:[VOTRE EMAIL]">[VOTRE EMAIL]</a>, avec des photos du colis et de l’article s’il est abîmé.</p>
+      <p>Nous vous proposons alors, <strong>à votre choix</strong>, le remplacement de l’article ou son remboursement, <strong>sans frais pour vous</strong>.</p>
+    </section>
+
+    <section class="info-contact">
+      <h2>Une question ?</h2>
+      <p>Nous vous répondons avec plaisir à <a href="mailto:[VOTRE EMAIL]">[VOTRE EMAIL]</a>.</p>
+    </section>
+  </article>
+</main>
+
+<footer id="contact">
+  <div class="foot wrap">
+    <div style="flex-basis:280px">
+      <span class="serif" style="font-size:30px;font-weight:600;font-style:italic">Le Salon Poudré</span>
+      <span style="line-height:1.6">Papeterie romantique</span>
+    </div>
+    <div>
+      <strong>Contact</strong>
+      <a href="mailto:[VOTRE EMAIL]">[VOTRE EMAIL]</a>
+      <a href="[LIEN TIKTOK]">TikTok</a>
+    </div>
+    <div>
+      <strong>Informations</strong>
+      <a href="#">Mentions légales</a>
+      <a href="#">Conditions générales de vente</a>
+      <a href="livraison.html">Livraison et retours</a>
+    </div>
+  </div>
+  <div class="wrap" style="padding-top:20px;padding-bottom:32px;border-top:1px solid var(--separation);font-size:13px">© 2026 Le Salon Poudré</div>
+</footer>
+
+<script src="produits.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
