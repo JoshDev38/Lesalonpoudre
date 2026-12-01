@@ -12,7 +12,7 @@
    ===================================================================== */
 
 /* Délai d'expédition affiché sur chaque produit (à confirmer) */
-const DELAI_EXPEDITION = "Expédition sous 24 à 48 h ouvrées";
+const DELAI_EXPEDITION = "Expédition sous 48 à 72 h ouvrées";
 const COLLECTIONS = [
   { nom: "Carnets",          photo: "images/collection-1.webp" },
   { nom: "Papeterie",        photo: "images/collection-2.webp" },
