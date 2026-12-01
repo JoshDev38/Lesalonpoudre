@@ -111,7 +111,7 @@ img{max-width:100%;display:block}
 .histoire-texte{max-width:720px;margin:0 auto;padding:48px 24px 80px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px}
 .histoire-texte h2{margin:0;font-weight:500;font-size:clamp(28px,3vw,38px);line-height:1.15}
 .histoire-texte h2 em{color:var(--bordeaux)}
-.histoire-texte .story-body{text-align:left;font-size:17px;line-height:1.8;gap:16px}
+.histoire-texte .story-body{text-align:justify;font-size:17px;line-height:1.8;gap:16px}
 .histoire-texte .story-body p:first-child{text-align:center;font-size:26px;margin-bottom:6px}
 .signature{margin:8px 0 4px;font-style:italic;font-size:30px;color:var(--bordeaux)}
 .kicker{margin:0;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--surtitre)}
