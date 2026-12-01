@@ -4,7 +4,8 @@
 
 Site vitrine de **Le Salon Poudré**, une micro-entreprise de papeterie (vente surtout aux particuliers).
 Produits au lancement : **carnet de recettes**, **carnet de budget**, **bloc-notes**.
-Les ventes se font sur **TikTok Shop**. Le site a un panier, mais ne prend pas encore de paiement : chaque produit garde aussi un lien vers sa fiche TikTok Shop.
+Les clientes doivent acheter **directement sur le site** (pas via TikTok Shop). Le panier existe, mais le paiement n'est pas encore branché (Stripe ou Shopify à mettre en place). Les cartes produits gardent pour l'instant un lien « ou commander sur TikTok Shop ».
+Livraison annoncée par la propriétaire : France et Europe, offerte en point relais dès 35 € en France métropolitaine.
 
 La propriétaire du projet n'est pas développeuse. Réponds-lui en français simple, sans jargon, et explique ce qui change visuellement plutôt que dans le code.
 

@@ -71,9 +71,11 @@ img{max-width:100%;display:block}
 .orn-img.inverse{transform:scaleX(-1)}
 
 /* Bandeau rassurance */
-.reassure{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 56px;padding:22px 32px;border-bottom:1px solid var(--bordure)}
+.reassure{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 96px;padding:22px 32px;border-bottom:1px solid var(--bordure)}
 .reassure div{display:flex;align-items:center;gap:14px;font-size:14px;line-height:1.35}
 .reassure svg{flex:none;color:var(--bordeaux)}
+.reassure span{display:flex;flex-direction:column;gap:2px}
+.reassure strong{font-weight:500;font-size:15px}
 
 /* Collections */
 .section{padding:44px 0}
