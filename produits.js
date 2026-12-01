@@ -8,7 +8,11 @@
    Une collection sans produit affiche « Bientôt disponible ».
    "id" : un nom court et unique, sans espace ni accent (sert au panier).
    "prix" : écrivez un nombre avec un point, par exemple 12.90
+   "enStock" : true si le produit est disponible, false s'il est épuisé.
    ===================================================================== */
+
+/* Délai d'expédition affiché sur chaque produit (à confirmer) */
+const DELAI_EXPEDITION = "Expédition sous 24 à 48 h ouvrées";
 const COLLECTIONS = [
   { nom: "Carnets",          photo: "images/collection-1.webp" },
   { nom: "Papeterie",        photo: "images/collection-2.webp" },
@@ -24,6 +28,7 @@ const PRODUITS = [
     description: "Des pages prêtes à remplir pour noter et transmettre vos recettes préférées.",
     prix: "[VOTRE PRIX]",
     photo: "images/produit-1.webp",
+    enStock: true,
     lien: "[LIEN TIKTOK SHOP]", // fiche du produit sur TikTok Shop
   },
   {
@@ -33,6 +38,7 @@ const PRODUITS = [
     description: "Pour suivre vos dépenses, vos économies et vos objectifs, mois après mois.",
     prix: "[VOTRE PRIX]",
     photo: "images/produit-4.webp",
+    enStock: true,
     lien: "[LIEN TIKTOK SHOP]", // fiche du produit sur TikTok Shop
   },
   {
@@ -42,6 +48,7 @@ const PRODUITS = [
     description: "Pour les listes, les idées et les petits mots du quotidien.",
     prix: "[VOTRE PRIX]",
     photo: "images/produit-2.webp",
+    enStock: true,
     lien: "[LIEN TIKTOK SHOP]", // fiche du produit sur TikTok Shop
   },
 ];

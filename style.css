@@ -96,6 +96,12 @@ img{max-width:100%;display:block}
 .card .cat{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--surtitre)}
 .card h3{margin:0;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:26px;line-height:1.1}
 .card p{margin:0;font-size:15px;line-height:1.55;flex:1}
+.livraison{display:flex;gap:12px;align-items:flex-start;background:var(--fond);border:1px solid var(--bordure);border-radius:10px;padding:12px 14px;margin-top:6px}
+.livraison svg{flex:none;color:var(--bordeaux);margin-top:1px}
+.livraison div{display:flex;flex-direction:column;gap:3px;font-size:13px;line-height:1.4}
+.livraison strong{font-weight:500;font-size:14px}
+.stock{display:inline-flex;align-items:center;gap:5px;color:#2E6B45;font-weight:500}
+.stock.epuise{color:var(--surtitre)}
 .card-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 12px;margin-top:8px}
 .card-foot .btn{padding:10px 20px;font-size:14px;white-space:nowrap}
 .empty{grid-column:1/-1;text-align:center;padding:40px 20px;background:var(--rose-pale);border-radius:14px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:28px;color:var(--bordeaux)}
