@@ -29,7 +29,6 @@ const PRODUITS = [
     prix: "24.90",
     photo: "images/produit-1.webp",
     enStock: true,
-    lien: "[LIEN TIKTOK SHOP]", // fiche du produit sur TikTok Shop
   },
   {
     id: "carnet-budget",
@@ -39,7 +38,6 @@ const PRODUITS = [
     prix: "22.90",
     photo: "images/produit-4.webp",
     enStock: true,
-    lien: "[LIEN TIKTOK SHOP]", // fiche du produit sur TikTok Shop
   },
   {
     id: "bloc-notes",
@@ -49,7 +47,6 @@ const PRODUITS = [
     prix: "12.90",
     photo: "images/produit-2.webp",
     enStock: true,
-    lien: "[LIEN TIKTOK SHOP]", // fiche du produit sur TikTok Shop
   },
 ];
 /* ===================== fin de la partie à modifier ===================== */

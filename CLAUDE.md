@@ -57,7 +57,7 @@ La propriétaire du projet n'est pas développeuse. Réponds-lui en français si
 ## Contenu à compléter
 
 Les textes entre crochets dans `index.html` attendent les vraies informations :
-`[LIEN TIKTOK]`, `[@votrecompte]`. E-mail de contact : lesalonpoudre@gmail.com.
+aucun pour l'instant. E-mail de contact : lesalonpoudre@gmail.com. Réseau social : Instagram @lesalonpoudre (https://www.instagram.com/lesalonpoudre/), pas de TikTok pour l'instant.
 Le logo et les photos sont des cadres roses avec une étiquette, en attendant les vrais fichiers.
 
 Règles :
