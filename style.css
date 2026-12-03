@@ -195,7 +195,6 @@ footer a{color:var(--rose-pale)}footer a:hover{color:#FFF}
 .btn-line{background:transparent;color:var(--bordeaux);border:1px solid var(--bordeaux)}
 .btn-line:hover{background:var(--bordeaux);color:#FFF}
 .btn[disabled]{background:var(--rose-moyen);color:var(--texte);cursor:not-allowed}
-.lien-tiktok{font-size:13px;color:var(--surtitre)}
 
 /* Page Mon panier */
 .panier-page{padding:48px 0 72px}
