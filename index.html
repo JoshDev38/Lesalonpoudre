@@ -124,7 +124,10 @@
   <button type="button" class="zoom-fermer" aria-label="Fermer">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
   </button>
-  <img class="zoom-img" src="" alt="">
+  <div class="zoom-cadre">
+    <img class="zoom-img" src="" alt="">
+    <span class="zoom-aide">Cliquez sur la photo pour zoomer</span>
+  </div>
   <div class="zoom-info">
     <h2 class="zoom-nom"></h2>
     <p class="zoom-desc"></p>
@@ -200,8 +203,28 @@
     const b = zoom.querySelector(".zoom-ajout");
     b.dataset.ajout = p.id; b.disabled = p.enStock === false;
     b.textContent = p.enStock === false ? "Épuisé" : "Ajouter au panier";
+    cadre.classList.remove("loupe");
+    aide.textContent = "Cliquez sur la photo pour zoomer";
     zoom.showModal();
   }
+  /* Loupe : un clic sur la photo zoome à l'endroit cliqué, on déplace la souris (ou le doigt) pour explorer */
+  const cadre = zoom.querySelector(".zoom-cadre");
+  const imgZ = zoom.querySelector(".zoom-img");
+  const aide = zoom.querySelector(".zoom-aide");
+  function viser(x, y) {
+    const r = cadre.getBoundingClientRect();
+    imgZ.style.transformOrigin = `${((x - r.left) / r.width) * 100}% ${((y - r.top) / r.height) * 100}%`;
+  }
+  cadre.addEventListener("click", e => {
+    viser(e.clientX, e.clientY);
+    const on = cadre.classList.toggle("loupe");
+    aide.textContent = on ? "Cliquez à nouveau pour revenir" : "Cliquez sur la photo pour zoomer";
+  });
+  cadre.addEventListener("mousemove", e => { if (cadre.classList.contains("loupe")) viser(e.clientX, e.clientY); });
+  cadre.addEventListener("touchmove", e => {
+    if (!cadre.classList.contains("loupe")) return;
+    e.preventDefault(); viser(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: false });
   zoom.addEventListener("click", e => {
     if (e.target === zoom || e.target.closest(".zoom-fermer")) zoom.close();
     const b = e.target.closest(".zoom-ajout");
