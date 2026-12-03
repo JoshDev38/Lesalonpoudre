@@ -95,15 +95,15 @@ img{max-width:100%;display:block}
 .card-zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
 .card-titre{padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
 .card-titre:hover{color:var(--bordeaux);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-.zoom{border:0;padding:0;border-radius:16px;max-width:min(980px,94vw);max-height:94vh;background:var(--fond);color:var(--texte);box-shadow:0 20px 60px rgba(74,46,52,.3)}
+.zoom{border:0;padding:0;border-radius:16px;max-width:96vw;max-height:96vh;background:var(--fond);color:var(--texte);box-shadow:0 20px 60px rgba(74,46,52,.3)}
 .zoom::backdrop{background:rgba(74,46,52,.55)}
 .zoom[open]{display:flex;flex-wrap:wrap}
-.zoom-cadre{position:relative;flex:1 1 420px;max-width:620px;overflow:hidden;cursor:zoom-in;background:var(--rose-poudre)}
-.zoom-img{display:block;width:100%;height:auto;max-height:94vh;object-fit:contain;transition:transform .25s ease}
+.zoom-cadre{position:relative;flex:0 0 auto;width:min(90vh,64vw);overflow:hidden;cursor:zoom-in;background:var(--rose-poudre)}
+.zoom-img{display:block;width:100%;height:auto;object-fit:contain;transition:transform .25s ease}
 .zoom-cadre.loupe{cursor:zoom-out;touch-action:none}
 .zoom-cadre.loupe .zoom-img{transform:scale(2.6);transition:none}
 .zoom-aide{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(255,255,255,.9);color:var(--texte);font-size:13px;padding:6px 14px;border-radius:999px;pointer-events:none;white-space:nowrap}
-.zoom-info{flex:1 1 260px;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:32px 28px}
+.zoom-info{flex:1 1 280px;max-width:380px;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:32px 28px}
 .zoom-nom{margin:0;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:32px;line-height:1.1}
 .zoom-desc{margin:0;font-size:16px;line-height:1.6}
 .zoom-bas{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:6px}
@@ -202,6 +202,9 @@ footer a{color:var(--rose-pale)}footer a:hover{color:#FFF}
   .story-teaser{padding:48px 0}
   .histoire-texte{padding:32px 20px 56px}
   .info-texte{padding:36px 16px 64px;gap:28px}
+  .zoom[open]{flex-direction:column;overflow:auto}
+  .zoom-cadre{width:100%}
+  .zoom-info{max-width:none;padding:24px 20px}
   .info-table{font-size:14px}
   .info-table th,.info-table td{padding:10px 10px}
 }
