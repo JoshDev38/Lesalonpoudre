@@ -92,6 +92,20 @@ img{max-width:100%;display:block}
 .filter-info button{background:none;border:0;color:var(--bordeaux);text-decoration:underline;cursor:pointer;font:inherit}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,340px));justify-content:center;gap:22px;margin-top:22px}
 .card{background:#FFF;border:1px solid var(--bordure);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card-zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.card-titre{padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.card-titre:hover{color:var(--bordeaux);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.zoom{border:0;padding:0;border-radius:16px;max-width:min(980px,94vw);max-height:94vh;background:var(--fond);color:var(--texte);box-shadow:0 20px 60px rgba(74,46,52,.3)}
+.zoom::backdrop{background:rgba(74,46,52,.55)}
+.zoom[open]{display:flex;flex-wrap:wrap}
+.zoom-img{flex:1 1 420px;width:100%;max-width:620px;height:auto;max-height:94vh;object-fit:contain;background:var(--rose-poudre)}
+.zoom-info{flex:1 1 260px;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:32px 28px}
+.zoom-nom{margin:0;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:32px;line-height:1.1}
+.zoom-desc{margin:0;font-size:16px;line-height:1.6}
+.zoom-bas{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:6px}
+.zoom-prix{font-size:22px;font-weight:500}
+.zoom-fermer{position:absolute;top:10px;right:10px;z-index:1;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:var(--texte);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.zoom-fermer:hover{color:var(--bordeaux)}
 .card img{width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--rose-poudre)}
 .card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card .cat{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--surtitre)}

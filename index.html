@@ -120,6 +120,18 @@
   <div class="wrap" style="padding-top:20px;padding-bottom:32px;border-top:1px solid var(--separation);font-size:13px">© 2026 Le Salon Poudré</div>
 </footer>
 
+<dialog class="zoom" id="zoom" aria-label="Détail du produit">
+  <button type="button" class="zoom-fermer" aria-label="Fermer">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <img class="zoom-img" src="" alt="">
+  <div class="zoom-info">
+    <h2 class="zoom-nom"></h2>
+    <p class="zoom-desc"></p>
+    <div class="zoom-bas"><span class="zoom-prix"></span><button type="button" class="btn zoom-ajout">Ajouter au panier</button></div>
+  </div>
+</dialog>
+
 <script src="produits.js"></script>
 <script src="site.js"></script>
 <script>
@@ -149,10 +161,10 @@
     if (cols) [...cols.children].forEach((b, i) => b.classList.toggle("on", COLLECTIONS[i].nom === actuelle));
     cards.innerHTML = liste.length ? liste.map(p => `
       <article class="card">
-        <img src="${esc(p.photo)}" alt="${esc(p.alt || p.nom + " (image d'illustration provisoire)")}" loading="lazy">
+        <button type="button" class="card-zoom" data-zoom="${esc(p.id)}" aria-label="Agrandir la photo : ${esc(p.nom)}"><img src="${esc(p.photo)}" alt="${esc(p.alt || p.nom + " (image d'illustration provisoire)")}" loading="lazy"></button>
         <div class="card-body">
           <span class="cat">${esc(p.collection)}</span>
-          <h3>${esc(p.nom)}</h3>
+          <h3><button type="button" class="card-titre" data-zoom="${esc(p.id)}">${esc(p.nom)}</button></h3>
           <p>${esc(p.description)}</p>
           <div class="livraison">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h11v9H2zM13 10h4l3 3v3h-7"/><circle cx="6" cy="17.5" r="1.6"/><circle cx="16.5" cy="17.5" r="1.6"/></svg>
@@ -175,8 +187,36 @@
     if (!depuisMenu) document.getElementById("collections").scrollIntoView({ behavior: "smooth" });
   }
 
+  /* Agrandissement d'un produit (clic sur la photo ou le titre) */
+  const zoom = document.getElementById("zoom");
+  function ouvrirZoom(id) {
+    const p = PRODUITS.find(x => x.id === id);
+    if (!p) return;
+    zoom.querySelector(".zoom-img").src = p.photo;
+    zoom.querySelector(".zoom-img").alt = p.alt || p.nom;
+    zoom.querySelector(".zoom-nom").textContent = p.nom;
+    zoom.querySelector(".zoom-desc").textContent = p.description;
+    zoom.querySelector(".zoom-prix").textContent = affichePrix(p);
+    const b = zoom.querySelector(".zoom-ajout");
+    b.dataset.ajout = p.id; b.disabled = p.enStock === false;
+    b.textContent = p.enStock === false ? "Épuisé" : "Ajouter au panier";
+    zoom.showModal();
+  }
+  zoom.addEventListener("click", e => {
+    if (e.target === zoom || e.target.closest(".zoom-fermer")) zoom.close();
+    const b = e.target.closest(".zoom-ajout");
+    if (b && !b.disabled) {
+      ajouterAuPanier(b.dataset.ajout);
+      b.textContent = "Ajouté au panier";
+      clearTimeout(b._t);
+      b._t = setTimeout(() => { b.textContent = "Ajouter au panier"; }, 1600);
+    }
+  });
+
   /* Ajout au panier */
   cards.addEventListener("click", e => {
+    const z = e.target.closest("[data-zoom]");
+    if (z) { ouvrirZoom(z.dataset.zoom); return; }
     const b = e.target.closest("[data-ajout]");
     if (!b) return;
     ajouterAuPanier(b.dataset.ajout);
