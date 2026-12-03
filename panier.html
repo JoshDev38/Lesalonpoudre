@@ -106,7 +106,7 @@
       if (unit === null) complet = false; else total += unit * qte;
       return `
         <article class="ligne">
-          <img src="${esc(p.photo)}" alt="${esc(p.nom)} (image d'illustration provisoire)">
+          <img src="${esc(p.photo)}" alt="${esc(p.alt || p.nom + " (image d'illustration provisoire)")}">
           <div class="ligne-info">
             <span class="cat">${esc(p.collection)}</span>
             <h3>${esc(p.nom)}</h3>

@@ -9,6 +9,7 @@
    "id" : un nom court et unique, sans espace ni accent (sert au panier).
    "prix" : écrivez un nombre avec un point, par exemple 12.90
    "enStock" : true si le produit est disponible, false s'il est épuisé.
+   "alt" : description de la photo (lue par les personnes malvoyantes et par Google).
    ===================================================================== */
 
 /* Délai d'expédition affiché sur chaque produit (à confirmer) */
@@ -27,7 +28,8 @@ const PRODUITS = [
     collection: "Carnets",
     description: "Des pages prêtes à remplir pour noter et transmettre vos recettes préférées.",
     prix: "24.90",
-    photo: "images/produit-1.webp",
+    photo: "images/carnet-recettes.webp",
+    alt: "Carnet de recettes « Mes Recettes – Instants Poudrés », couverture rigide rose et bleu ciel illustrée de pivoines, d’un service à thé et d’un batteur",
     enStock: true,
   },
   {
