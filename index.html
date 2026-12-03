@@ -48,7 +48,7 @@
 <section class="hero">
   <div class="hero-text">
     <h1>Des carnets inspirants pour écrire, créer et rêver…</h1>
-    <a href="#collections" class="btn">Découvrir la collection
+    <a href="#collections" class="btn">Découvrir mes créations
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
     </a>
   </div>
@@ -60,18 +60,7 @@
   <div class="wrap">
     <div class="orn">
       <img class="orn-img" src="images/ornement.webp" width="640" height="157" alt="" aria-hidden="true">
-      <h2>Nos collections</h2>
-      <img class="orn-img inverse" src="images/ornement.webp" width="640" height="157" alt="" aria-hidden="true">
-    </div>
-    <div class="cols" id="cols"></div>
-  </div>
-</section>
-
-<section id="nouveautes" class="section" style="padding-top:12px;scroll-margin-top:12px">
-  <div class="wrap">
-    <div class="orn">
-      <img class="orn-img" src="images/ornement.webp" width="640" height="157" alt="" aria-hidden="true">
-      <h2 id="titre-produits">Nouveautés</h2>
+      <h2 id="titre-produits">Mes créations</h2>
       <img class="orn-img inverse" src="images/ornement.webp" width="640" height="157" alt="" aria-hidden="true">
     </div>
     <div class="filter-info" id="filter-info"></div>
@@ -143,7 +132,8 @@
   const titre = document.getElementById("titre-produits");
   let actuelle = null;
 
-  COLLECTIONS.forEach(c => {
+  /* Les vignettes « Nos collections » ne s'affichent que si la section existe dans la page */
+  if (cols) COLLECTIONS.forEach(c => {
     const b = document.createElement("button");
     b.className = "col";
     b.innerHTML = `<img src="${esc(c.photo)}" alt="" loading="lazy"><span>${esc(c.nom)} <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>`;
@@ -153,10 +143,10 @@
 
   function afficher() {
     const liste = actuelle ? PRODUITS.filter(p => p.collection === actuelle) : PRODUITS;
-    titre.textContent = actuelle || "Nouveautés";
+    titre.textContent = actuelle || "Mes créations";
     info.innerHTML = actuelle ? `<button type="button">Voir tous les produits</button>` : "";
     if (actuelle) info.firstChild.onclick = () => choisir(null);
-    [...cols.children].forEach((b, i) => b.classList.toggle("on", COLLECTIONS[i].nom === actuelle));
+    if (cols) [...cols.children].forEach((b, i) => b.classList.toggle("on", COLLECTIONS[i].nom === actuelle));
     cards.innerHTML = liste.length ? liste.map(p => `
       <article class="card">
         <img src="${esc(p.photo)}" alt="${esc(p.nom)} (image d'illustration provisoire)" loading="lazy">
@@ -182,7 +172,7 @@
   function choisir(nom, depuisMenu) {
     actuelle = nom;
     afficher();
-    if (!depuisMenu) document.getElementById("nouveautes").scrollIntoView({ behavior: "smooth" });
+    if (!depuisMenu) document.getElementById("collections").scrollIntoView({ behavior: "smooth" });
   }
 
   /* Ajout au panier */

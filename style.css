@@ -90,7 +90,7 @@ img{max-width:100%;display:block}
 /* Produits */
 .filter-info{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:14px;font-size:15px;min-height:24px}
 .filter-info button{background:none;border:0;color:var(--bordeaux);text-decoration:underline;cursor:pointer;font:inherit}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px;margin-top:22px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,340px));justify-content:center;gap:22px;margin-top:22px}
 .card{background:#FFF;border:1px solid var(--bordure);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .card img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--rose-poudre)}
 .card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
