@@ -5,7 +5,11 @@
 Site vitrine de **Le Salon Poudré**, une micro-entreprise de papeterie (vente surtout aux particuliers).
 Produits au lancement : **carnet de recettes**, **carnet de budget**, **bloc-notes**.
 Les clientes doivent acheter **directement sur le site** (pas via TikTok Shop). Le panier existe, mais le paiement n'est pas encore branché (Stripe ou Shopify à mettre en place). Les cartes produits gardent pour l'instant un lien « ou commander sur TikTok Shop ».
-Livraison annoncée par la propriétaire : France et Europe, offerte en point relais dès 35 € en France métropolitaine.
+Prix de vente : carnet de recettes 24,90 €, carnet de budget 22,90 €, bloc-notes 12,90 € (calculés pour une marge d'environ 27 à 36 %).
+Livraison : France métropolitaine, Belgique et Luxembourg (pas de livraison offerte). Expédition sous 48 à 72 h ouvrées.
+Tarifs facturés (au moins le coût transporteur + ~14 % de cotisations et frais Stripe) :
+Chronopost Shop2Shop relais 6,30 € (≤ 1 kg) / 9,10 € (1-2 kg) ; Mondial Relay relais 6,99 € / 9,30 € ; Colissimo domicile 11,90 € / 13,90 € ;
+Belgique et Luxembourg : Mondial Relay relais 7,70 € / 9,70 €.
 
 La propriétaire du projet n'est pas développeuse. Réponds-lui en français simple, sans jargon, et explique ce qui change visuellement plutôt que dans le code.
 
@@ -53,7 +57,7 @@ La propriétaire du projet n'est pas développeuse. Réponds-lui en français si
 ## Contenu à compléter
 
 Les textes entre crochets dans `index.html` attendent les vraies informations :
-`[VOTRE PRIX]`, `[LIEN TIKTOK SHOP]`, `[LIEN TIKTOK]`, `[@votrecompte]`, `[VOTRE EMAIL]`.
+`[LIEN TIKTOK SHOP]`, `[LIEN TIKTOK]`, `[@votrecompte]`, `[VOTRE EMAIL]`.
 Le logo et les photos sont des cadres roses avec une étiquette, en attendant les vrais fichiers.
 
 Règles :

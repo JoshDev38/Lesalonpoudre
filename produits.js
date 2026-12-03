@@ -26,7 +26,7 @@ const PRODUITS = [
     nom: "Carnet de recettes",
     collection: "Carnets",
     description: "Des pages prêtes à remplir pour noter et transmettre vos recettes préférées.",
-    prix: "[VOTRE PRIX]",
+    prix: "24.90",
     photo: "images/produit-1.webp",
     enStock: true,
     lien: "[LIEN TIKTOK SHOP]", // fiche du produit sur TikTok Shop
@@ -36,7 +36,7 @@ const PRODUITS = [
     nom: "Carnet de budget",
     collection: "Carnets",
     description: "Pour suivre vos dépenses, vos économies et vos objectifs, mois après mois.",
-    prix: "[VOTRE PRIX]",
+    prix: "22.90",
     photo: "images/produit-4.webp",
     enStock: true,
     lien: "[LIEN TIKTOK SHOP]", // fiche du produit sur TikTok Shop
@@ -46,7 +46,7 @@ const PRODUITS = [
     nom: "Bloc-notes",
     collection: "Papeterie",
     description: "Pour les listes, les idées et les petits mots du quotidien.",
-    prix: "[VOTRE PRIX]",
+    prix: "12.90",
     photo: "images/produit-2.webp",
     enStock: true,
     lien: "[LIEN TIKTOK SHOP]", // fiche du produit sur TikTok Shop
