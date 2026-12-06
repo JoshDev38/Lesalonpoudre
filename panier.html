@@ -31,7 +31,7 @@
       <a href="index.html">Accueil</a>
       <a href="index.html#collections">Boutique</a>
       <a href="histoire.html">Mon histoire</a>
-      <a href="#contact">Contact</a>
+      <a href="contact.html">Contact</a>
     </nav>
     <div class="icons">
       <a href="compte.html" class="lien-barre compte" aria-label="Mon compte">
@@ -65,7 +65,7 @@
     </div>
     <div>
       <strong>Contact</strong>
-      <a href="mailto:lesalonpoudre@gmail.com">lesalonpoudre@gmail.com</a>
+      <a href="contact.html">lesalonpoudre@gmail.com</a>
       <a href="[LIEN TIKTOK]">TikTok</a>
     </div>
     <div>
@@ -146,8 +146,8 @@
 
     let note;
     if (epuise) note = "Un article de votre panier est épuisé : merci de le retirer pour continuer.";
-    else if (!paiement.ouvert) note = `Le paiement en ligne n'est pas encore ouvert. Pour toute question, écrivez-nous à <a href="mailto:lesalonpoudre@gmail.com">lesalonpoudre@gmail.com</a>.`;
-    else note = "Vous allez être redirigée vers la page de paiement sécurisée de Stripe (carte bancaire)."
+    else if (!paiement.ouvert) note = `Le paiement en ligne n'est pas encore ouvert. Pour toute question, écrivez-nous à <a href="contact.html">lesalonpoudre@gmail.com</a>.`;
+    else note = "Vous allez être redirigée vers la page de paiement sécurisée de Stripe."
       + (paiement.test ? " <strong>Mode test : aucun vrai paiement ne sera effectué.</strong>" : "");
 
     const lienRelais = mode.id === "mondial-relay"

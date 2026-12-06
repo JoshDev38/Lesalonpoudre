@@ -31,6 +31,8 @@ La propriétaire du projet n'est pas développeuse. Réponds-lui en français si
   - Clé secrète dans la variable Vercel `STRIPE_SECRET_KEY` (jamais dans le code ni dans la conversation). Sans clé, ou avec une clé `sk_test_` en production, le bouton « Passer au paiement » reste désactivé.
   - Point relais : la cliente écrit nom et ville dans un champ de la page Stripe. Retour sur `merci.html`, qui vide le panier.
   - Compte Stripe « Le salon poudré » créé, en mode test ; passage en production après les pages légales.
+- `contact.html` : formulaire de contact ; toutes les adresses e-mail du site y renvoient (sauf sur la page elle-même).
+  `api/contact.js` envoie le message à lesalonpoudre@gmail.com via l'API Resend (expéditeur contact@lesalonpoudre.com, « Répondre » écrit à la cliente). Clé dans la variable Vercel `RESEND_API_KEY`.
 - Polices Google Fonts : **Cormorant Garamond** (titres) et **Jost** (texte).
 - Garde cette simplicité. N'ajoute pas de framework ni d'outil de build sans le demander d'abord.
 
