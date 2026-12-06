@@ -10,6 +10,7 @@
    "prix" : écrivez un nombre avec un point, par exemple 12.90
    "enStock" : true si le produit est disponible, false s'il est épuisé.
    "alt" : description de la photo (lue par les personnes malvoyantes et par Google).
+   "photos" (facultatif) : plusieurs photos visibles dans l'agrandissement (couverture, dos…).
    ===================================================================== */
 
 /* Délai d'expédition affiché sur chaque produit (à confirmer) */
@@ -30,6 +31,10 @@ const PRODUITS = [
     prix: "24.90",
     photo: "images/carnet-recettes.webp",
     alt: "Carnet de recettes « Mes Recettes – Instants Poudrés », couverture rigide rose et bleu ciel illustrée de pivoines, d’un service à thé et d’un batteur",
+    photos: [
+      { nom: "Couverture", src: "images/carnet-recettes.webp", alt: "Couverture du carnet de recettes « Mes Recettes – Instants Poudrés », rose et bleu ciel, illustrée de pivoines, d’un service à thé et d’un batteur" },
+      { nom: "Dos", src: "images/carnet-recettes-dos.webp", alt: "Dos du carnet de recettes : pivoines, présentoir à gâteaux, batteur et livre de recettes ouvert, sur fond rose et bordure bleu ciel" },
+    ],
     enStock: true,
   },
   {

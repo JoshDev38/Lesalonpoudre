@@ -130,6 +130,7 @@
   </div>
   <div class="zoom-info">
     <h2 class="zoom-nom"></h2>
+    <div class="zoom-vues" aria-label="Choisir la photo"></div>
     <p class="zoom-desc"></p>
     <div class="zoom-bas"><span class="zoom-prix"></span><button type="button" class="btn zoom-ajout">Ajouter au panier</button></div>
   </div>
@@ -195,8 +196,19 @@
   function ouvrirZoom(id) {
     const p = PRODUITS.find(x => x.id === id);
     if (!p) return;
-    zoom.querySelector(".zoom-img").src = p.photo;
-    zoom.querySelector(".zoom-img").alt = p.alt || p.nom;
+    const vues = p.photos || [{ src: p.photo, alt: p.alt || p.nom }];
+    const boite = zoom.querySelector(".zoom-vues");
+    boite.innerHTML = vues.length > 1 ? vues.map((v, i) =>
+      `<button type="button" class="zoom-vue${i ? "" : " on"}" data-vue="${i}" aria-label="${esc(v.nom || "Photo " + (i + 1))}"><img src="${esc(v.src)}" alt=""><span>${esc(v.nom || "")}</span></button>`).join("") : "";
+    boite.onclick = e => {
+      const t = e.target.closest(".zoom-vue"); if (!t) return;
+      const v = vues[+t.dataset.vue];
+      imgZ.src = v.src; imgZ.alt = v.alt || p.nom;
+      boite.querySelectorAll(".zoom-vue").forEach(x => x.classList.toggle("on", x === t));
+      cadre.classList.remove("loupe"); aide.textContent = "Cliquez sur la photo pour zoomer";
+    };
+    zoom.querySelector(".zoom-img").src = vues[0].src;
+    zoom.querySelector(".zoom-img").alt = vues[0].alt || p.nom;
     zoom.querySelector(".zoom-nom").textContent = p.nom;
     zoom.querySelector(".zoom-desc").textContent = p.description;
     zoom.querySelector(".zoom-prix").textContent = affichePrix(p);
