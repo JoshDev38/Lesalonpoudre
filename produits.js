@@ -29,6 +29,7 @@ const PRODUITS = [
     prix: "24.90",
     photo: "images/produit-1.webp",
     enStock: true,
+    lourd: true, // seul, il passe déjà dans la tranche de 1 à 2 kg
     lien: "[LIEN TIKTOK SHOP]", // fiche du produit sur TikTok Shop
   },
   {
@@ -52,4 +53,48 @@ const PRODUITS = [
     lien: "[LIEN TIKTOK SHOP]", // fiche du produit sur TikTok Shop
   },
 ];
+
+/* =====================================================================
+   FRAIS DE LIVRAISON (les mêmes que sur la page Livraison et retours)
+   "petit" : colis jusqu'à 1 kg ; "grand" : colis de 1 à 2 kg.
+   Un colis est « petit » seulement s'il contient un seul article
+   et que cet article n'est pas marqué lourd: true ci-dessus.
+   ===================================================================== */
+const LIVRAISON = {
+  FR: {
+    pays: "France métropolitaine",
+    modes: [
+      { id: "chronopost-relais", nom: "Point relais Chronopost Shop2Shop", relais: true,  petit: "6.30",  grand: "9.10",  delai: "2 à 4 jours ouvrés après expédition" },
+      { id: "mondial-relay",     nom: "Point relais Mondial Relay",        relais: true,  petit: "6.99",  grand: "9.30",  delai: "3 à 5 jours ouvrés après expédition" },
+      { id: "colissimo",         nom: "À domicile avec Colissimo",         relais: false, petit: "11.90", grand: "13.90", delai: "environ 2 jours ouvrés après expédition" },
+    ],
+  },
+  BE: {
+    pays: "Belgique",
+    modes: [
+      { id: "mondial-relay", nom: "Point relais Mondial Relay", relais: true, petit: "7.70", grand: "9.70", delai: "environ 3 jours ouvrés après expédition" },
+    ],
+  },
+  LU: {
+    pays: "Luxembourg",
+    modes: [
+      { id: "mondial-relay", nom: "Point relais Mondial Relay", relais: true, petit: "7.70", grand: "9.70", delai: "environ 3 jours ouvrés après expédition" },
+    ],
+  },
+};
 /* ===================== fin de la partie à modifier ===================== */
+
+/* Tranche de poids du colis pour un panier { id: quantité } */
+function tranchePanier(panier) {
+  let n = 0, lourd = false;
+  for (const [id, qte] of Object.entries(panier)) {
+    const p = PRODUITS.find(x => x.id === id);
+    if (!p || !(qte > 0)) continue;
+    n += qte;
+    if (p.lourd) lourd = true;
+  }
+  return n === 1 && !lourd ? "petit" : "grand";
+}
+
+/* Permet au paiement (api/checkout.js) de relire ces mêmes données */
+if (typeof module !== "undefined") module.exports = { PRODUITS, LIVRAISON, tranchePanier };

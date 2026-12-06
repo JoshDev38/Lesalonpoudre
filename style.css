@@ -248,3 +248,19 @@ footer a{color:var(--rose-pale)}footer a:hover{color:#FFF}
 .espace h2{margin:0 0 6px;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:30px}
 .espace h3{margin:24px 0 8px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:var(--surtitre)}
 .espace p{margin:0;font-size:15px;line-height:1.6}
+
+/* Panier : choix de la livraison */
+.recap-champ{display:flex;flex-direction:column;gap:6px;font-size:15px}
+.recap-champ select{font:inherit;font-size:16px;color:var(--texte);background:#FFF;border:1px solid var(--rose-moyen);border-radius:10px;padding:10px 12px}
+.recap-modes{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.recap-modes legend{font-size:15px;padding:0;margin-bottom:6px}
+.recap-modes legend small{font-size:13px;color:var(--separation)}
+.mode-liv{display:flex;align-items:center;gap:10px;background:#FFF;border:1px solid var(--bordure);border-radius:10px;padding:10px 12px;cursor:pointer;font-size:15px}
+.mode-liv:has(input:checked){border-color:var(--vieux-rose);box-shadow:0 0 0 1px var(--vieux-rose)}
+.mode-liv input{accent-color:var(--bordeaux);margin:0;flex:none}
+.mode-texte{flex:1;display:flex;flex-direction:column;gap:2px;line-height:1.3}
+.mode-texte small{font-size:13px;color:var(--separation)}
+.mode-prix{white-space:nowrap;font-weight:500}
+
+/* Page Merci pour votre commande */
+.merci span{max-width:560px;line-height:1.6}

@@ -4,7 +4,7 @@
 
 Site vitrine de **Le Salon Poudré**, une micro-entreprise de papeterie (vente surtout aux particuliers).
 Produits au lancement : **carnet de recettes**, **carnet de budget**, **bloc-notes**.
-Les clientes doivent acheter **directement sur le site** (pas via TikTok Shop). Le panier existe, mais le paiement n'est pas encore branché (Stripe ou Shopify à mettre en place).
+Les clientes doivent acheter **directement sur le site** (pas via TikTok Shop). Paiement par **Stripe Checkout** (page de paiement hébergée par Stripe), en cours de test.
 Prix de vente : carnet de recettes 24,90 €, carnet de budget 22,90 €, bloc-notes 12,90 € (calculés pour une marge d'environ 27 à 36 %).
 Livraison : France métropolitaine, Belgique et Luxembourg (pas de livraison offerte). Expédition sous 48 à 72 h ouvrées.
 Tarifs facturés (au moins le coût transporteur + ~14 % de cotisations et frais Stripe) :
@@ -25,7 +25,12 @@ La propriétaire du projet n'est pas développeuse. Réponds-lui en français si
     Prénom, nom et date d'acceptation des conditions sont stockés dans les métadonnées de l'utilisateur ; aucune table pour l'instant.
     E-mails envoyés via Resend (SMTP), domaine lesalonpoudre.com vérifié chez Resend.
   - `vendor/supabase.js` : bibliothèque supabase-js 2.45.4 copiée telle quelle (pas de CDN, pas de npm).
-- Le paiement en ligne n'est pas encore branché : le bouton « Passer au paiement » de `panier.html` est désactivé en attendant un compte de paiement (Stripe ou Shopify) au nom de la propriétaire.
+- Paiement Stripe :
+  - `api/checkout.js` : fonction Vercel (Node, sans dépendance, appelle l'API Stripe avec `fetch`). Relit prix et frais de port dans `produits.js` (jamais ceux du navigateur) et crée une session Stripe Checkout.
+  - Frais de port dans `produits.js` (`LIVRAISON`) ; tranche ≤ 1 kg seulement pour un seul article non marqué `lourd: true`, sinon 1-2 kg.
+  - Clé secrète dans la variable Vercel `STRIPE_SECRET_KEY` (jamais dans le code ni dans la conversation). Sans clé, ou avec une clé `sk_test_` en production, le bouton « Passer au paiement » reste désactivé.
+  - Point relais : la cliente écrit nom et ville dans un champ de la page Stripe. Retour sur `merci.html`, qui vide le panier.
+  - Compte Stripe « Le salon poudré » créé, en mode test ; passage en production après les pages légales.
 - Polices Google Fonts : **Cormorant Garamond** (titres) et **Jost** (texte).
 - Garde cette simplicité. N'ajoute pas de framework ni d'outil de build sans le demander d'abord.
 
