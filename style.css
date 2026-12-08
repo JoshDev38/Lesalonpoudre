@@ -94,6 +94,15 @@ img{max-width:100%;display:block}
 #collections .wrap{max-width:1440px;padding:0 24px}
 .card{background:#FFF;border:1px solid var(--bordure);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .card-zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.card-photo{position:relative}
+.card-zoom{position:relative}
+.card-zoom .card-dos{position:absolute;inset:0;opacity:0;transition:opacity .35s ease}
+.card-photo.voir-dos .card-dos{opacity:1}
+@media (hover:hover){.card-photo.double:hover .card-dos{opacity:1}}
+.card-points{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:8px}
+.card-points button{width:10px;height:10px;padding:0;border-radius:50%;border:1px solid var(--bordeaux);background:rgba(255,255,255,.85);cursor:pointer}
+.card-points button.on{background:var(--bordeaux)}
+@media (hover:hover){.card-photo.double:hover .card-points button.on{background:rgba(255,255,255,.85)}.card-photo.double:hover .card-points button[data-face="1"]{background:var(--bordeaux)}}
 .card-titre{padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
 .card-titre:hover{color:var(--bordeaux);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .zoom{border:0;padding:0;border-radius:16px;max-width:min(980px,94vw);max-height:94vh;background:var(--fond);color:var(--texte);box-shadow:0 20px 60px rgba(74,46,52,.3)}

@@ -165,7 +165,13 @@
     if (cols) [...cols.children].forEach((b, i) => b.classList.toggle("on", COLLECTIONS[i].nom === actuelle));
     cards.innerHTML = liste.length ? liste.map(p => `
       <article class="card">
-        <button type="button" class="card-zoom" data-zoom="${esc(p.id)}" aria-label="Agrandir la photo : ${esc(p.nom)}"><img src="${esc(p.photo)}" alt="${esc(p.alt || p.nom + " (image d'illustration provisoire)")}" loading="lazy"></button>
+        <div class="card-photo${p.photos && p.photos.length > 1 ? " double" : ""}">
+          <button type="button" class="card-zoom" data-zoom="${esc(p.id)}" aria-label="Agrandir la photo : ${esc(p.nom)}">
+            <img src="${esc(p.photo)}" alt="${esc(p.alt || p.nom + " (image d'illustration provisoire)")}" loading="lazy">
+            ${p.photos && p.photos.length > 1 ? `<img class="card-dos" src="${esc(p.photos[1].src)}" alt="${esc(p.photos[1].alt || "")}" loading="lazy">` : ""}
+          </button>
+          ${p.photos && p.photos.length > 1 ? `<div class="card-points"><button type="button" class="on" data-face="0" aria-label="Voir la couverture"></button><button type="button" data-face="1" aria-label="Voir le dos"></button></div>` : ""}
+        </div>
         <div class="card-body">
           <span class="cat">${esc(p.collection)}</span>
           <h3><button type="button" class="card-titre" data-zoom="${esc(p.id)}">${esc(p.nom)}</button></h3>
@@ -250,6 +256,13 @@
 
   /* Ajout au panier */
   cards.addEventListener("click", e => {
+    const f = e.target.closest("[data-face]");
+    if (f) {
+      const ph = f.closest(".card-photo");
+      ph.classList.toggle("voir-dos", f.dataset.face === "1");
+      ph.querySelectorAll("[data-face]").forEach(x => x.classList.toggle("on", x === f));
+      return;
+    }
     const z = e.target.closest("[data-zoom]");
     if (z) { ouvrirZoom(z.dataset.zoom); return; }
     const b = e.target.closest("[data-ajout]");
