@@ -33,7 +33,7 @@ const PRODUITS = [
     alt: "Carnet de recettes « Mes Recettes – Instants Poudrés », couverture rigide rose et bleu ciel illustrée de pivoines, d’un service à thé et d’un batteur",
     photos: [
       { nom: "Couverture", src: "images/carnet-recettes.webp", alt: "Couverture du carnet de recettes « Mes Recettes – Instants Poudrés », rose et bleu ciel, illustrée de pivoines, d’un service à thé et d’un batteur" },
-      { nom: "Dos", src: "images/carnet-recettes-dos.webp", alt: "Dos du carnet de recettes : pivoines, présentoir à gâteaux, batteur et livre de recettes ouvert, sur fond rose et bordure bleu ciel" },
+      { nom: "Dos", src: "images/carnet-recettes-dos.webp", alt: "Dos du carnet de recettes : pivoines, présentoir à gâteaux, batteur et livre de recettes ouvert, sur fond rose et bordure bleu-gris" },
     ],
     enStock: true,
   },
