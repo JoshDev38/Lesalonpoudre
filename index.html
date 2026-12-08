@@ -131,8 +131,8 @@
   <div class="zoom-info">
     <h2 class="zoom-nom"></h2>
     <div class="zoom-vues" aria-label="Choisir la photo"></div>
-    <p class="zoom-desc"></p>
     <div class="zoom-bas"><span class="zoom-prix"></span><button type="button" class="btn zoom-ajout">Ajouter au panier</button></div>
+    <div class="zoom-desc"></div>
   </div>
 </dialog>
 
@@ -217,7 +217,13 @@
     zoom.querySelector(".zoom-img").src = vues[depart].src;
     zoom.querySelector(".zoom-img").alt = vues[depart].alt || p.nom;
     zoom.querySelector(".zoom-nom").textContent = p.nom;
-    zoom.querySelector(".zoom-desc").textContent = p.description;
+    const desc = zoom.querySelector(".zoom-desc");
+    desc.innerHTML = p.presentation
+      ? (p.titre ? `<p class="zoom-titre">${esc(p.titre)}</p>` : "") +
+        p.presentation.map(t => `<p>${esc(t)}</p>`).join("") +
+        (p.caracteristiques ? `<p class="zoom-sous">Caractéristiques</p><ul>${p.caracteristiques.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : "") +
+        (p.conclusion ? `<p>${esc(p.conclusion)}</p>` : "")
+      : `<p>${esc(p.description)}</p>`;
     zoom.querySelector(".zoom-prix").textContent = affichePrix(p);
     const b = zoom.querySelector(".zoom-ajout");
     b.dataset.ajout = p.id; b.disabled = p.enStock === false;

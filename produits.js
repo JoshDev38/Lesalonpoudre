@@ -11,6 +11,8 @@
    "enStock" : true si le produit est disponible, false s'il est épuisé.
    "alt" : description de la photo (lue par les personnes malvoyantes et par Google).
    "photos" (facultatif) : plusieurs photos visibles dans l'agrandissement (couverture, dos…).
+   "titre", "presentation", "caracteristiques", "conclusion" (facultatifs) :
+     le descriptif complet affiché dans l'agrandissement du produit.
    ===================================================================== */
 
 /* Délai d'expédition affiché sur chaque produit (à confirmer) */
@@ -27,7 +29,20 @@ const PRODUITS = [
     id: "carnet-recettes",
     nom: "Carnet de recettes",
     collection: "Carnets",
-    description: "Des pages prêtes à remplir pour noter et transmettre vos recettes préférées.",
+    description: "Un carnet à couverture rigide pour écrire, garder et transmettre jusqu’à 100 de vos recettes préférées.",
+    titre: "Mes Recettes – Instants Poudrés",
+    presentation: [
+      "Il y a des recettes qui racontent une histoire : celle d’une grand-mère, d’un dimanche en famille, d’un gâteau d’anniversaire. Ce carnet a été imaginé pour les recueillir et les garder belles au fil des années.",
+      "Sa couverture rigide, illustrée de pivoines, d’un service à thé et de douceurs pâtissières, en fait un objet à garder précieusement… ou à offrir.",
+    ],
+    caracteristiques: [
+      "100 recettes à compléter, chacune sur une double page",
+      "Espaces prévus pour les ingrédients et les temps de préparation, de cuisson et de repos",
+      "204 pages en papier épais de 100 g",
+      "Livre relié, couverture rigide brillante",
+      "Grand format 20,96 × 27,94 cm, pour écrire confortablement",
+    ],
+    conclusion: "Une idée cadeau pleine de tendresse, pour une maman, une grand-mère, une amie… ou pour soi.",
     prix: "24.90",
     photo: "images/carnet-recettes.webp?v=5",
     alt: "Carnet de recettes « Mes Recettes – Instants Poudrés », couverture rigide rose et bleu ciel illustrée de pivoines, d’un service à thé et d’un batteur",
