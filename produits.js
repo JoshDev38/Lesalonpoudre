@@ -68,7 +68,7 @@ const PRODUITS = [
       "48 pages de suivi des dépenses pour noter chaque achat et garder une vision précise de votre budget",
       "24 pages de bilan mensuel pour faire le point sur vos finances et suivre votre progression",
       "Une page explicative pour prendre en main le carnet en quelques minutes",
-      "122 pages au total, illustrées de roses",
+      "122 pages au total",
     ],
     conclusion: "Un compagnon idéal pour organiser vos finances personnelles, préparer vos projets et adopter de bonnes habitudes de gestion, le tout dans un univers élégant signé Le Salon Poudré – Maison Cassie.",
     prix: "22.90",
