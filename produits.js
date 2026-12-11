@@ -45,10 +45,10 @@ const PRODUITS = [
     conclusion: "Un cadeau à offrir aujourd’hui, et un souvenir à transmettre demain.",
     prix: "24.90",
     photo: "images/carnet-recettes.webp?v=5",
-    alt: "Carnet de recettes « Mes Recettes – Instants Poudrés », couverture rigide rose et bleu ciel illustrée de pivoines, d’un service à thé et d’un batteur",
+    alt: "Carnet de recettes « Mes Recettes – Instants Poudrés », couverture rigide rose et vert menthe illustrée de pivoines, d’un service à thé et d’un batteur",
     photos: [
-      { nom: "Couverture", src: "images/carnet-recettes.webp?v=5", alt: "Couverture du carnet de recettes « Mes Recettes – Instants Poudrés », rose et bleu ciel, illustrée de pivoines, d’un service à thé et d’un batteur" },
-      { nom: "Dos", src: "images/carnet-recettes-dos.webp?v=5", alt: "Dos du carnet de recettes : pivoines, présentoir à gâteaux, batteur et livre de recettes ouvert, sur fond rose et bordure bleu-gris" },
+      { nom: "Couverture", src: "images/carnet-recettes.webp?v=5", alt: "Couverture du carnet de recettes « Mes Recettes – Instants Poudrés », rose et vert menthe, illustrée de pivoines, d’un service à thé et d’un batteur" },
+      { nom: "Dos", src: "images/carnet-recettes-dos.webp?v=5", alt: "Dos du carnet de recettes : pivoines, présentoir à gâteaux, batteur et livre de recettes ouvert, sur fond rose et bordure vert menthe" },
     ],
     enStock: true,
   },
