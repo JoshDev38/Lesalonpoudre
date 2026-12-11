@@ -80,11 +80,11 @@ const PRODUITS = [
     nom: "Bloc-notes vert menthe et rose",
     collection: "Les Blocs-notes",
     description: "Un bloc-notes A5 à spirale, aux pages entièrement blanches, pour vos idées, vos listes et vos petites inspirations du quotidien.",
-    titre: "Pour vos idées, vos listes et vos jolies pensées",
+    titre: "Pour vos idées, vos listes et vos petits mots",
     presentation: [
-      "Laissez-vous séduire par une collection de blocs-notes à l’élégance intemporelle, inspirée du charme et du raffinement de la Régence anglaise.",
-      "Pensés pour accompagner vos journées, recueillir vos idées, vos pensées, vos listes ou encore vos petites inspirations du quotidien, ces blocs-notes mêlent délicatesse florale, romantisme et élégance vintage.",
-      "Leurs pages entièrement blanches vous offrent une liberté d’écriture absolue, tandis que leurs couvertures soigneusement imaginées apportent une touche de raffinement à votre quotidien.",
+      "Laissez-vous séduire par ce bloc-notes à l’élégance intemporelle, le premier d’une collection inspirée du charme et du raffinement de la Régence anglaise.",
+      "Pensé pour accompagner vos journées, recueillir vos idées, vos listes ou encore vos petites inspirations du quotidien, ce bloc-notes mêle délicatesse florale, romantisme et élégance vintage.",
+      "Ses pages entièrement blanches vous offrent une liberté d’écriture absolue, tandis que sa couverture soigneusement imaginée apporte une touche de raffinement à votre quotidien.",
     ],
     caracteristiques: [
       "Format A5 : 14,8 × 21 cm",
