@@ -221,7 +221,7 @@
     desc.innerHTML = p.presentation
       ? (p.titre ? `<p class="zoom-titre">${esc(p.titre)}</p>` : "") +
         p.presentation.map(t => `<p>${esc(t)}</p>`).join("") +
-        (p.caracteristiques ? `<p class="zoom-sous">Caractéristiques</p><ul>${p.caracteristiques.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : "") +
+        (p.caracteristiques ? `<p class="zoom-sous">${esc(p.titreListe || "Caractéristiques")}</p><ul>${p.caracteristiques.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : "") +
         (p.conclusion ? `<p>${esc(p.conclusion)}</p>` : "")
       : `<p>${esc(p.description)}</p>`;
     zoom.querySelector(".zoom-prix").textContent = affichePrix(p);

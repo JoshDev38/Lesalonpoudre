@@ -11,7 +11,7 @@
    "enStock" : true si le produit est disponible, false s'il est épuisé.
    "alt" : description de la photo (lue par les personnes malvoyantes et par Google).
    "photos" (facultatif) : plusieurs photos visibles dans l'agrandissement (couverture, dos…).
-   "titre", "presentation", "caracteristiques", "conclusion" (facultatifs) :
+   "titre", "presentation", "titreListe", "caracteristiques", "conclusion" (facultatifs) :
      le descriptif complet affiché dans l'agrandissement du produit.
    ===================================================================== */
 
@@ -56,7 +56,21 @@ const PRODUITS = [
     id: "carnet-budget",
     nom: "Carnet de budget",
     collection: "Carnets",
-    description: "Pour suivre vos dépenses, vos économies et vos objectifs, mois après mois.",
+    description: "Un carnet de budget élégant et pratique pour planifier, suivre et faire le point sur vos finances pendant 24 mois.",
+    titre: "Mon Budget Mensuel – 24 mois de suivi budgétaire",
+    presentation: [
+      "Prenez le contrôle de vos finances grâce à ce carnet de budget élégant et pratique, conçu pour vous accompagner pendant 24 mois.",
+      "Que vous souhaitiez mieux gérer votre budget, économiser pour un projet ou simplement suivre vos dépenses au quotidien, ce carnet vous offre une méthode claire et facile à utiliser pour planifier vos revenus et votre épargne, suivre vos dépenses fixes et variables, calculer votre reste à vivre et mieux maîtriser votre budget mois après mois.",
+    ],
+    titreListe: "À l’intérieur",
+    caracteristiques: [
+      "24 pages de budget mensuel pour planifier vos revenus, votre épargne et vos dépenses",
+      "48 pages de suivi des dépenses pour noter chaque achat et garder une vision précise de votre budget",
+      "24 pages de bilan mensuel pour faire le point sur vos finances et suivre votre progression",
+      "Une page explicative pour prendre en main le carnet en quelques minutes",
+      "122 pages au total, illustrées de roses",
+    ],
+    conclusion: "Un compagnon idéal pour organiser vos finances personnelles, préparer vos projets et adopter de bonnes habitudes de gestion, le tout dans un univers élégant signé Le Salon Poudré – Maison Cassie.",
     prix: "22.90",
     photo: "images/produit-4.webp",
     enStock: true,
