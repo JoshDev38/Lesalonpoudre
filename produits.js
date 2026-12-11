@@ -77,7 +77,7 @@ const PRODUITS = [
   },
   {
     id: "bloc-notes",
-    nom: "Bloc-notes vert menthe et rose",
+    nom: "Bloc-notes",
     collection: "Les Blocs-notes",
     description: "Un bloc-notes A5 à spirale, aux pages entièrement blanches, pour vos idées, vos listes et vos petites inspirations du quotidien.",
     titre: "Pour vos idées, vos listes et vos petits mots",
