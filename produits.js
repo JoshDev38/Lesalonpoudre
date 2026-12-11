@@ -80,7 +80,6 @@ const PRODUITS = [
     nom: "Bloc-notes vert menthe et rose",
     collection: "Les Blocs-notes",
     description: "Un bloc-notes A5 à spirale, aux pages entièrement blanches, pour vos idées, vos listes et vos petites inspirations du quotidien.",
-    titre: "Parce que chaque pensée mérite un joli écrin…",
     presentation: [
       "Laissez-vous séduire par une collection de blocs-notes à l’élégance intemporelle, inspirée du charme et du raffinement de la Régence anglaise.",
       "Pensés pour accompagner vos journées, recueillir vos idées, vos pensées, vos listes ou encore vos petites inspirations du quotidien, ces blocs-notes mêlent délicatesse florale, romantisme et élégance vintage.",
@@ -95,7 +94,6 @@ const PRODUITS = [
       "Couverture personnalisée à l’univers vintage romantique",
       "Finition mate",
     ],
-    conclusion: "Un joli compagnon à s’offrir ou à offrir, pour transformer chaque instant d’écriture en un véritable moment de douceur.",
     prix: "12.90",
     photo: "images/produit-2.webp",
     enStock: true,
