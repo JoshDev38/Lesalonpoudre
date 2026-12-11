@@ -32,7 +32,7 @@ const PRODUITS = [
     description: "Un carnet à couverture rigide pour écrire, garder et transmettre jusqu’à 100 de vos recettes préférées.",
     titre: "Mes Recettes – Instants Poudrés",
     presentation: [
-      "Il y a des recettes qui racontent une histoire : celle d’une grand-mère, d’un dimanche en famille, d’un gâteau d’anniversaire. Ce carnet a été imaginé pour les recueillir et les garder belles au fil des années.",
+      "Il y a des recettes qui racontent une histoire : celle d’une grand-mère, d’un dimanche en famille, d’un gâteau d’anniversaire. Ce carnet, le premier d’une collection, a été imaginé pour les recueillir et les garder belles au fil des années.",
       "Sa couverture rigide, illustrée de pivoines, d’un service à thé et de douceurs pâtissières, en fait un objet à garder précieusement… ou à offrir.",
     ],
     caracteristiques: [
