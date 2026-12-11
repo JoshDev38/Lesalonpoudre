@@ -42,7 +42,7 @@ const PRODUITS = [
       "Livre relié, couverture rigide brillante",
       "Grand format 20,96 × 27,94 cm, pour écrire confortablement",
     ],
-    conclusion: "Une idée cadeau pleine de tendresse, pour une maman, une grand-mère, une amie… ou pour soi.",
+    conclusion: "Un cadeau à offrir aujourd’hui, et un souvenir à transmettre demain.",
     prix: "24.90",
     photo: "images/carnet-recettes.webp?v=5",
     alt: "Carnet de recettes « Mes Recettes – Instants Poudrés », couverture rigide rose et bleu ciel illustrée de pivoines, d’un service à thé et d’un batteur",
