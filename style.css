@@ -176,6 +176,25 @@ img{max-width:100%;display:block}
 .info-table tbody tr:last-child>*{border-bottom:1px solid var(--bordure)}
 .info-contact{background:var(--rose-pale);border-radius:14px;padding:24px 28px;text-align:center}
 .info-contact h2{border:0;padding:0}
+/* Page Contact */
+.contact-photo{display:block;width:100%;height:clamp(200px,32vw,420px);object-fit:cover;object-position:center 45%}
+.contact-intro{text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px!important;line-height:1.4!important;color:var(--bordeaux)}
+.contact-ligne{display:flex;flex-wrap:wrap;gap:16px}
+.contact-ligne label{flex:1 1 240px}
+.form select,.form textarea{font:inherit;font-size:16px;color:var(--texte);background:var(--fond);border:1px solid var(--rose-moyen);border-radius:10px;padding:12px 14px;outline:none}
+.form textarea{resize:vertical;min-height:150px;line-height:1.6}
+.form select:focus,.form textarea:focus{border-color:var(--vieux-rose);background:#FFF}
+.form .facultatif{font-size:13px;color:var(--separation)}
+.form .pot{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.contact-form .btn{align-self:flex-start}
+.contact-autre{font-size:15px!important}
+.faq{display:flex;flex-direction:column;gap:10px}
+.faq details{background:#FFF;border:1px solid var(--bordure);border-radius:12px;padding:0 18px}
+.faq summary{cursor:pointer;list-style:none;padding:14px 28px 14px 0;font-weight:500;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:22px;color:var(--bordeaux)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 0 16px}
 /* Page Mon histoire */
 .story-body{display:flex;flex-direction:column;gap:12px;font-size:16px;line-height:1.7}
 .story-body p{margin:0}

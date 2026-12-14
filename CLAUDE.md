@@ -24,6 +24,9 @@ La propriétaire du projet n'est pas développeuse. Réponds-lui en français si
     Projet Supabase `le-salon-poudre` (id `jgsypsbkycjmmkykefqx`, région Paris). La clé publiable est dans la page, c'est normal.
     Prénom, nom et date d'acceptation des conditions sont stockés dans les métadonnées de l'utilisateur ; aucune table pour l'instant.
     E-mails envoyés via Resend (SMTP), domaine lesalonpoudre.com vérifié chez Resend.
+  - `contact.html` : page « Contact » (photo, formulaire, questions fréquentes).
+    Le formulaire envoie à `api/contact.js` (fonction Vercel, sans npm) qui transmet le message à lesalonpoudre@gmail.com via l'API Resend
+    (expéditeur contact@lesalonpoudre.com, « Répondre » va à la cliente). La clé est la variable d'environnement Vercel `RESEND_API_KEY`, jamais dans le code.
   - `vendor/supabase.js` : bibliothèque supabase-js 2.45.4 copiée telle quelle (pas de CDN, pas de npm).
 - Le paiement en ligne n'est pas encore branché : le bouton « Passer au paiement » de `panier.html` est désactivé en attendant un compte de paiement (Stripe ou Shopify) au nom de la propriétaire.
 - Polices Google Fonts : **Cormorant Garamond** (titres) et **Jost** (texte).
