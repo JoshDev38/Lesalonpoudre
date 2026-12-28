@@ -7,9 +7,11 @@ Produits au lancement : **carnet de recettes**, **carnet de budget**, **bloc-not
 Les clientes doivent acheter **directement sur le site** (pas via TikTok Shop). Le panier existe, mais le paiement n'est pas encore branché (Stripe ou Shopify à mettre en place).
 Prix de vente : carnet de recettes 24,90 €, carnet de budget 22,90 €, bloc-notes 12,90 € (calculés pour une marge d'environ 27 à 36 %).
 Livraison : France métropolitaine, Belgique et Luxembourg (pas de livraison offerte). Expédition sous 48 à 72 h ouvrées.
-Tarifs facturés (au moins le coût transporteur + ~14 % de cotisations et frais Stripe) :
-Chronopost Shop2Shop relais 6,30 € (≤ 1 kg) / 9,10 € (1-2 kg) ; Mondial Relay relais 6,99 € / 9,30 € ; Colissimo domicile 11,90 € / 13,90 € ;
-Belgique et Luxembourg : Mondial Relay relais 7,70 € / 9,70 €.
+Tarifs facturés (au moins le coût transporteur + ~14 % de cotisations et frais Stripe), étiquettes achetées via Boxtal (grille HT, + 20 % de TVA non récupérable) :
+France, point relais (Mondial Relay ou Chronopost, au moins cher) 4,50 € (≤ 500 g) / 4,99 € (≤ 1 kg) / 6,90 € (1-2 kg) ;
+France, domicile (Mondial Relay) 7,90 € / 8,90 € / 10,90 € ;
+Belgique et Luxembourg : Mondial Relay relais 7,70 € (≤ 1 kg) / 9,70 € (1-2 kg), tarif direct en attendant la grille Boxtal.
+Poids des colis emballés : bloc-notes seul ≈ 388 g, carnet de budget seul ≈ 717 g, carnet de recettes seul ≈ 935 g (peu de marge sous 1 kg), deux carnets ou plus : 1 à 2 kg.
 
 La propriétaire du projet n'est pas développeuse. Réponds-lui en français simple, sans jargon, et explique ce qui change visuellement plutôt que dans le code.
 
