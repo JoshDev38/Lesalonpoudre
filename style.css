@@ -172,6 +172,7 @@ img{max-width:100%;display:block}
 .info-table tbody tr:last-child>:last-child{border-bottom-right-radius:12px}
 .info-table thead th{background:var(--rose-pale);font-weight:500}
 .info-table tbody th{font-weight:500}
+.info-table td .transp{font-size:13px;color:var(--separation)}
 .info-table tbody th span{font-weight:400;font-size:13px;color:var(--separation)}
 .info-table tbody tr:last-child>*{border-bottom:1px solid var(--bordure)}
 .info-contact{background:var(--rose-pale);border-radius:14px;padding:24px 28px;text-align:center}
