@@ -11,7 +11,7 @@ Tarifs facturés (au moins le coût transporteur + ~14 % de cotisations et frais
 France, point relais (Mondial Relay ou Chronopost, au moins cher) 4,50 € (≤ 500 g) / 4,99 € (≤ 1 kg) / 6,90 € (1-2 kg) ;
 France, domicile (Mondial Relay) 7,90 € / 8,90 € / 10,90 € ;
 Belgique, point relais via Boxtal (Mondial Relay ≤ 500 g, Chronopost 2Shop Europe au-delà) : 4,99 € / 5,90 € / 6,90 € ;
-Luxembourg : Mondial Relay relais 7,70 € (≤ 1 kg) / 9,70 € (1-2 kg), tarif direct en attendant la grille Boxtal.
+Luxembourg, point relais via Boxtal (Mondial Relay ≤ 1 kg, Chronopost 2Shop Europe au-delà) : 4,99 € / 6,10 € / 7,40 €.
 Poids des colis emballés : bloc-notes seul ≈ 388 g, carnet de budget seul ≈ 717 g, carnet de recettes seul ≈ 935 g (peu de marge sous 1 kg), deux carnets ou plus : 1 à 2 kg.
 
 La propriétaire du projet n'est pas développeuse. Réponds-lui en français simple, sans jargon, et explique ce qui change visuellement plutôt que dans le code.
