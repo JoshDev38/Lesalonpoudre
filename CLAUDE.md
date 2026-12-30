@@ -4,7 +4,7 @@
 
 Site vitrine de **Le Salon Poudré**, une micro-entreprise de papeterie (vente surtout aux particuliers).
 Produits au lancement : **carnet de recettes**, **carnet de budget**, **bloc-notes**.
-Les clientes doivent acheter **directement sur le site** (pas via TikTok Shop). Le panier existe, mais le paiement n'est pas encore branché (Stripe ou Shopify à mettre en place).
+Les clientes doivent acheter **directement sur le site** (pas via TikTok Shop). Paiement par **Stripe Checkout** (page de paiement hébergée par Stripe), en cours de test.
 Prix de vente : carnet de recettes 24,90 €, carnet de budget 22,90 €, bloc-notes 12,90 € (calculés pour une marge d'environ 27 à 36 %).
 Livraison : France métropolitaine, Belgique et Luxembourg (pas de livraison offerte). Expédition sous 48 à 72 h ouvrées.
 Tarifs facturés (au moins le coût transporteur + ~14 % de cotisations et frais Stripe), étiquettes achetées via Boxtal (grille HT, + 20 % de TVA non récupérable) :
@@ -33,7 +33,11 @@ La propriétaire du projet n'est pas développeuse. Réponds-lui en français si
     Le formulaire envoie à `api/contact.js` (fonction Vercel, sans npm) qui transmet le message à lesalonpoudre@gmail.com via l'API Resend
     (expéditeur contact@lesalonpoudre.com, « Répondre » va à la cliente). La clé est la variable d'environnement Vercel `RESEND_API_KEY`, jamais dans le code.
   - `vendor/supabase.js` : bibliothèque supabase-js 2.45.4 copiée telle quelle (pas de CDN, pas de npm).
-- Le paiement en ligne n'est pas encore branché : le bouton « Passer au paiement » de `panier.html` est désactivé en attendant un compte de paiement (Stripe ou Shopify) au nom de la propriétaire.
+- Paiement Stripe :
+  - `api/checkout.js` : fonction Vercel sans npm. Relit prix et frais de port dans `produits.js` (jamais ceux du navigateur) et crée une session Stripe Checkout.
+  - Frais de port dans `produits.js` (`LIVRAISON`), à garder identiques à `livraison.html`. Tranche calculée avec `poidsColis` ; au-delà de 2 kg, pas de tarif : la cliente est invitée à écrire.
+  - Clé dans la variable Vercel `STRIPE_SECRET_KEY` (jamais dans le code ni la conversation). Clé de test : environnement Preview seulement. Sans clé, ou avec une clé de test en production, le bouton reste désactivé.
+  - Point relais : la cliente écrit nom et ville sur la page Stripe (carte des points relais à faire). Retour sur `merci.html`, qui vide le panier.
 - Polices Google Fonts : **Cormorant Garamond** (titres) et **Jost** (texte).
 - Garde cette simplicité. N'ajoute pas de framework ni d'outil de build sans le demander d'abord.
 

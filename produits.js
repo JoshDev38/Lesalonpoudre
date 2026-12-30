@@ -9,6 +9,7 @@
    "id" : un nom court et unique, sans espace ni accent (sert au panier).
    "prix" : écrivez un nombre avec un point, par exemple 12.90
    "enStock" : true si le produit est disponible, false s'il est épuisé.
+   "poidsColis" : poids du produit emballé seul, en grammes (sert à calculer la livraison).
    "alt" : description de la photo (lue par les personnes malvoyantes et par Google).
    "photos" (facultatif) : plusieurs photos visibles dans l'agrandissement (couverture, dos…).
    "titre", "presentation", "titreListe", "caracteristiques", "conclusion" (facultatifs) :
@@ -27,6 +28,7 @@ const COLLECTIONS = [
 const PRODUITS = [
   {
     id: "carnet-recettes",
+    poidsColis: 935, // poids en grammes, emballé seul
     nom: "Carnet de recettes",
     collection: "Carnets",
     description: "Un carnet à couverture rigide pour écrire, garder et transmettre jusqu’à 100 de vos recettes préférées.",
@@ -54,6 +56,7 @@ const PRODUITS = [
   },
   {
     id: "carnet-budget",
+    poidsColis: 717, // poids en grammes, emballé seul
     nom: "Carnet de budget",
     collection: "Carnets",
     description: "Un carnet de budget élégant et pratique pour planifier, suivre et faire le point sur vos finances pendant 24 mois.",
@@ -77,6 +80,7 @@ const PRODUITS = [
   },
   {
     id: "bloc-notes",
+    poidsColis: 388, // poids en grammes, emballé seul
     nom: "Bloc-notes",
     collection: "Les Blocs-notes",
     description: "Un bloc-notes A5 à spirale, aux pages entièrement blanches, pour vos idées, vos listes et vos petites inspirations du quotidien.",
@@ -101,4 +105,67 @@ const PRODUITS = [
     enStock: true,
   },
 ];
+
+/* =====================================================================
+   FRAIS DE LIVRAISON (les mêmes que sur la page Livraison et retours :
+   si vous changez un tarif ici, changez-le aussi dans livraison.html)
+   "petit" : jusqu'à 500 g ; "moyen" : jusqu'à 1 kg ; "grand" : de 1 à 2 kg.
+   ===================================================================== */
+const LIVRAISON = {
+  FR: {
+    pays: "France métropolitaine",
+    modes: [
+      { id: "relais", nom: "Point relais", relais: true, tarifs: {
+        petit: { prix: "4.50", transporteur: "Mondial Relay", delai: "3 à 4 jours ouvrés" },
+        moyen: { prix: "4.99", transporteur: "Mondial Relay", delai: "3 à 4 jours ouvrés" },
+        grand: { prix: "6.90", transporteur: "Mondial Relay", delai: "3 à 4 jours ouvrés" } } },
+      { id: "domicile", nom: "À domicile", relais: false, tarifs: {
+        petit: { prix: "7.90",  transporteur: "Mondial Relay", delai: "environ 5 jours ouvrés" },
+        moyen: { prix: "8.90",  transporteur: "Mondial Relay", delai: "environ 5 jours ouvrés" },
+        grand: { prix: "10.90", transporteur: "Mondial Relay", delai: "environ 5 jours ouvrés" } } },
+    ],
+  },
+  BE: {
+    pays: "Belgique",
+    modes: [
+      { id: "relais", nom: "Point relais", relais: true, tarifs: {
+        petit: { prix: "4.99", transporteur: "Mondial Relay", delai: "environ 3 jours ouvrés" },
+        moyen: { prix: "5.90", transporteur: "Chronopost",    delai: "2 à 5 jours ouvrés" },
+        grand: { prix: "6.50", transporteur: "Chronopost",    delai: "2 à 5 jours ouvrés" } } },
+    ],
+  },
+  LU: {
+    pays: "Luxembourg",
+    modes: [
+      { id: "relais", nom: "Point relais", relais: true, tarifs: {
+        petit: { prix: "4.99", transporteur: "Mondial Relay", delai: "environ 3 jours ouvrés" },
+        moyen: { prix: "6.10", transporteur: "Mondial Relay", delai: "environ 3 jours ouvrés" },
+        grand: { prix: "7.40", transporteur: "Chronopost",    delai: "2 à 5 jours ouvrés" } } },
+    ],
+  },
+};
 /* ===================== fin de la partie à modifier ===================== */
+
+/* Emballage économisé (en grammes) par article supplémentaire dans un même colis.
+   105 g : valeur minimale pour que carnet de budget + bloc-notes tienne sous 1 kg,
+   comme annoncé sur la page Livraison et retours. */
+const EMBALLAGE_PARTAGE = 105;
+const TRANCHES = { petit: "jusqu'à 500 g", moyen: "jusqu'à 1 kg", grand: "de 1 à 2 kg" };
+
+/* Tranche de poids du colis pour un panier { id: quantité }.
+   Renvoie null au-delà de 2 kg : aucun tarif n'est prévu. */
+function tranchePanier(panier) {
+  let n = 0, poids = 0;
+  for (const [id, qte] of Object.entries(panier)) {
+    const p = PRODUITS.find(x => x.id === id);
+    if (!p || !(qte > 0)) continue;
+    if (!p.poidsColis) return null;
+    n += qte;
+    poids += p.poidsColis * qte;
+  }
+  poids -= EMBALLAGE_PARTAGE * Math.max(0, n - 1);
+  return poids <= 500 ? "petit" : poids <= 1000 ? "moyen" : poids <= 2000 ? "grand" : null;
+}
+
+/* Permet au paiement (api/checkout.js) de relire ces mêmes données */
+if (typeof module !== "undefined") module.exports = { PRODUITS, LIVRAISON, tranchePanier };
