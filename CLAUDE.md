@@ -4,7 +4,7 @@
 
 Site vitrine de **Le Salon Poudré**, une micro-entreprise de papeterie (vente surtout aux particuliers).
 Produits au lancement : **carnet de recettes**, **carnet de budget**, **bloc-notes**.
-Les clientes doivent acheter **directement sur le site** (pas via TikTok Shop). Le panier existe, mais le paiement n'est pas encore branché (Stripe ou Shopify à mettre en place).
+Les clientes doivent acheter **directement sur le site** (pas via TikTok Shop). Le panier existe ; le paiement Stripe est en test (pas encore ouvert sur le vrai site).
 Prix de vente : carnet de recettes 24,90 €, carnet de budget 22,90 €, bloc-notes 12,90 € (calculés pour une marge d'environ 27 à 36 %).
 Livraison : France métropolitaine, Belgique et Luxembourg (pas de livraison offerte). Expédition sous 48 à 72 h ouvrées.
 Tarifs facturés (au moins le coût transporteur + ~14 % de cotisations et frais Stripe), étiquettes achetées via Boxtal (grille HT, + 20 % de TVA non récupérable) :
@@ -33,7 +33,12 @@ La propriétaire du projet n'est pas développeuse. Réponds-lui en français si
     Le formulaire envoie à `api/contact.js` (fonction Vercel, sans npm) qui transmet le message à lesalonpoudre@gmail.com via l'API Resend
     (expéditeur contact@lesalonpoudre.com, « Répondre » va à la cliente). La clé est la variable d'environnement Vercel `RESEND_API_KEY`, jamais dans le code.
   - `vendor/supabase.js` : bibliothèque supabase-js 2.45.4 copiée telle quelle (pas de CDN, pas de npm).
-- Le paiement en ligne n'est pas encore branché : le bouton « Passer au paiement » de `panier.html` est désactivé en attendant un compte de paiement (Stripe ou Shopify) au nom de la propriétaire.
+- Paiement Stripe Checkout (en test sur la version de test, pas encore en production) :
+  - `panier.html` : choix du pays et du mode de livraison, frais calculés avec `livraison-tarifs.js` (tarifs partagés, à garder identiques à `livraison.html`), case CGV, puis `api/paiement.js`.
+  - `api/paiement.js` recalcule prix (depuis `produits.js`, champs `poids` et `grandFormat`) et frais de port côté serveur, puis crée la session Stripe (colis limité à 2 kg).
+  - `merci.html` appelle `api/commande.js`, qui vérifie le paiement chez Stripe et envoie une seule fois l'e-mail de commande à la boutique et la confirmation à la cliente (Resend, commandes@lesalonpoudre.com).
+  - `api/_commun.js` : appels Stripe et Resend sans npm. Clé `STRIPE_SECRET_KEY` dans Vercel (Preview pour l'instant), jamais dans le code.
+  - À faire avant la mise en vente : carte des points relais (Boxtal), activation du compte Stripe et clé live en Production, CGV visibles (médiateur), webhook Stripe recommandé.
 - Polices Google Fonts : **Cormorant Garamond** (titres) et **Jost** (texte).
 - Garde cette simplicité. N'ajoute pas de framework ni d'outil de build sans le demander d'abord.
 

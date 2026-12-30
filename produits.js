@@ -9,6 +9,8 @@
    "id" : un nom court et unique, sans espace ni accent (sert au panier).
    "prix" : écrivez un nombre avec un point, par exemple 12.90
    "enStock" : true si le produit est disponible, false s'il est épuisé.
+   "poids" : poids du produit prêt à expédier, en grammes, sans le carton (sert au calcul des frais de port).
+   "grandFormat" : true pour un carnet (change le papier kraft du colis), false pour un bloc-notes.
    "alt" : description de la photo (lue par les personnes malvoyantes et par Google).
    "photos" (facultatif) : plusieurs photos visibles dans l'agrandissement (couverture, dos…).
    "titre", "presentation", "titreListe", "caracteristiques", "conclusion" (facultatifs) :
@@ -50,6 +52,8 @@ const PRODUITS = [
       { nom: "Couverture", src: "images/carnet-recettes.webp?v=5", alt: "Couverture du carnet de recettes « Mes Recettes – Instants Poudrés », rose et vert menthe, illustrée de pivoines, d’un service à thé et d’un batteur" },
       { nom: "Dos", src: "images/carnet-recettes-dos.webp?v=5", alt: "Dos du carnet de recettes : pivoines, présentoir à gâteaux, batteur et livre de recettes ouvert, sur fond rose et bordure vert menthe" },
     ],
+    poids: 775,
+    grandFormat: true,
     enStock: true,
   },
   {
@@ -73,6 +77,8 @@ const PRODUITS = [
     conclusion: "Un compagnon idéal pour organiser vos finances personnelles, préparer vos projets et adopter de bonnes habitudes de gestion, le tout dans un univers élégant signé Le Salon Poudré – Maison Cassie.",
     prix: "22.90",
     photo: "images/produit-4.webp",
+    poids: 557,
+    grandFormat: true,
     enStock: true,
   },
   {
@@ -98,7 +104,12 @@ const PRODUITS = [
     conclusion: "Une jolie attention à offrir… ou à garder pour soi.",
     prix: "12.90",
     photo: "images/produit-2.webp",
+    poids: 199,
+    grandFormat: false,
     enStock: true,
   },
 ];
 /* ===================== fin de la partie à modifier ===================== */
+
+/* Pour les fonctions du serveur (paiement) : ne pas modifier */
+if (typeof module !== "undefined") module.exports = { PRODUITS };

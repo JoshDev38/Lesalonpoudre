@@ -80,6 +80,7 @@
 </footer>
 
 <script src="produits.js"></script>
+<script src="livraison-tarifs.js"></script>
 <script src="site.js"></script>
 <script>
 (function () {
@@ -123,7 +124,19 @@
         </article>`;
     }).join("");
 
+    const choix = lireChoix();
+    const poids = poidsColis(lignes.map(l => ({ produit: l.p, qte: l.qte })));
+    const frais = fraisLivraison(choix.pays, choix.mode, poids);
     const sousTotal = complet ? formatPrix(total) : "[prix à définir]";
+    const totalTexte = complet && frais ? formatPrix(total + frais.prix) : sousTotal;
+    const optionsPays = Object.entries(PAYS_LIVRAISON).map(([code, nom]) =>
+      `<option value="${code}"${code === choix.pays ? " selected" : ""}>${esc(nom)}</option>`).join("");
+    const modes = Object.keys(TARIFS_LIVRAISON[choix.pays]).map(m => {
+      const f = fraisLivraison(choix.pays, m, poids);
+      return `<label class="mode-livraison"><input type="radio" name="mode" value="${m}"${m === choix.mode ? " checked" : ""}>
+        <span><strong>${esc(MODES_LIVRAISON[m])}</strong> ${f ? "– " + esc(f.transporteur) : ""}</span>
+        <span>${f ? esc(formatPrix(f.prix)) : ""}</span></label>`;
+    }).join("");
     zone.innerHTML = `
       <div class="panier-grille">
         <div class="panier-liste">${html}
@@ -132,18 +145,63 @@
         <aside class="recap" aria-label="Récapitulatif">
           <h2>Récapitulatif</h2>
           <div class="recap-ligne"><span>Articles (${nombreArticles()})</span><span>${esc(sousTotal)}</span></div>
-          <div class="recap-ligne"><span>Livraison</span><span>Selon le mode choisi</span></div>
-          <div class="recap-total"><span>Total</span><span>${esc(sousTotal)}</span></div>
-          <!-- Le bouton sera activé une fois le compte de paiement relié au site -->
-          <button type="button" class="btn" disabled>Passer au paiement</button>
-          <p class="note">Le paiement en ligne n'est pas encore ouvert. Pour toute question, écrivez-nous à <a href="mailto:lesalonpoudre@gmail.com">lesalonpoudre@gmail.com</a>.</p>
+          <fieldset class="livraison-choix">
+            <legend>Livraison</legend>
+            <label class="pays-livraison">Pays<select id="pays">${optionsPays}</select></label>
+            ${frais || fraisLivraison(choix.pays, "relais", poids) ? modes : ""}
+          </fieldset>
+          ${frais ? "" : `<p class="message erreur">Votre colis dépasse 2 kg. Écrivez-moi à <a href="mailto:lesalonpoudre@gmail.com">lesalonpoudre@gmail.com</a> et je vous proposerai une solution de livraison.</p>`}
+          ${frais && choix.mode === "relais" ? `<p class="note">Vous choisirez votre point relais ${esc(frais.transporteur)} juste avant le paiement. <em>[Carte des points relais en cours d’installation.]</em></p>` : ""}
+          <div class="recap-ligne"><span>Livraison</span><span>${frais ? esc(formatPrix(frais.prix)) : "–"}</span></div>
+          <div class="recap-total"><span>Total</span><span>${esc(totalTexte)}</span></div>
+          <label class="case"><input type="checkbox" id="cgv"><span>J’ai lu et j’accepte les <a href="#">conditions générales de vente</a>.</span></label>
+          <div id="paiement-msg" role="status"></div>
+          <button type="button" class="btn" id="payer"${frais && complet ? "" : " disabled"}>Passer au paiement</button>
+          <p class="note">Paiement sécurisé par carte bancaire avec Stripe. Expédition sous 48 à 72 h ouvrées.</p>
         </aside>
       </div>`;
+  }
+
+  const CHOIX_CLE = "lesalonpoudre-livraison";
+  function lireChoix() {
+    let c = {};
+    try { c = JSON.parse(localStorage.getItem(CHOIX_CLE)) || {}; } catch (e) {}
+    const pays = TARIFS_LIVRAISON[c.pays] ? c.pays : "FR";
+    const mode = TARIFS_LIVRAISON[pays][c.mode] ? c.mode : "relais";
+    return { pays, mode };
+  }
+  function ecrireChoix(c) { try { localStorage.setItem(CHOIX_CLE, JSON.stringify(c)); } catch (e) {} }
+
+  zone.addEventListener("change", e => {
+    if (e.target.id === "pays") { ecrireChoix({ ...lireChoix(), pays: e.target.value }); afficher(); }
+    else if (e.target.name === "mode") { ecrireChoix({ ...lireChoix(), mode: e.target.value }); afficher(); }
+  });
+
+  async function payer(bouton) {
+    const msg = document.getElementById("paiement-msg");
+    const dire = (texte) => { msg.innerHTML = ""; const p = document.createElement("p"); p.className = "message erreur"; p.textContent = texte; msg.appendChild(p); };
+    if (!document.getElementById("cgv").checked) return dire("Merci d’accepter les conditions générales de vente pour continuer.");
+    bouton.disabled = true; bouton.textContent = "Ouverture du paiement…";
+    try {
+      const r = await fetch("/api/paiement", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ panier: lirePanier(), ...lireChoix(), cgv: true }),
+      });
+      const d = await r.json().catch(() => ({}));
+      if (r.ok && d.url) { window.location.href = d.url; return; }
+      dire(d.erreur === "stock" ? `Désolée, « ${d.produit} » n’est plus disponible.`
+        : d.erreur === "poids" ? "Votre colis dépasse 2 kg : écrivez-moi et je vous proposerai une solution."
+        : "Le paiement n’a pas pu s’ouvrir. Réessayez dans un instant ou écrivez-moi à lesalonpoudre@gmail.com.");
+    } catch (e) {
+      dire("Le paiement n’a pas pu s’ouvrir. Vérifiez votre connexion et réessayez.");
+    }
+    bouton.disabled = false; bouton.textContent = "Passer au paiement";
   }
 
   zone.addEventListener("click", e => {
     const b = e.target.closest("button");
     if (!b) return;
+    if (b.id === "payer") return payer(b);
     const panier = lirePanier();
     if (b.dataset.plus) panier[b.dataset.plus] = (panier[b.dataset.plus] || 0) + 1;
     else if (b.dataset.moins) panier[b.dataset.moins] = Math.max(0, (panier[b.dataset.moins] || 0) - 1);
