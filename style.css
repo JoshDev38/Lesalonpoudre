@@ -175,6 +175,9 @@ img{max-width:100%;display:block}
 .info-table td .transp{font-size:13px;color:var(--separation)}
 .info-table tbody th span{font-weight:400;font-size:13px;color:var(--separation)}
 .info-table tbody tr:last-child>*{border-bottom:1px solid var(--bordure)}
+.info-texte ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.encadre{background:#FFF;border:1px solid var(--bordure);border-radius:12px;padding:18px 22px;display:flex;flex-direction:column;gap:10px}
+.encadre p,.encadre li{font-size:15px!important;line-height:1.65!important}
 .info-contact{background:var(--rose-pale);border-radius:14px;padding:24px 28px;text-align:center}
 .info-contact h2{border:0;padding:0}
 /* Page Contact */

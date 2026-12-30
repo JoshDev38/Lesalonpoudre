@@ -72,8 +72,9 @@
     </div>
     <div>
       <strong>Informations</strong>
-      <a href="#">Mentions légales</a>
-      <a href="#">Conditions générales de vente</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="cgv.html">Conditions générales de vente</a>
+      <a href="confidentialite.html">Politique de confidentialité</a>
       <a href="livraison.html">Livraison et retours</a>
     </div>
   </div>
@@ -133,7 +134,7 @@ const SUPABASE_CLE = "sb_publishable_rZQ7docaRcwd2Ry4a7X6dA_9qdnA8gg";
         <label>Adresse e-mail<input type="email" name="email" autocomplete="email" required></label>
         <label>Mot de passe<input type="password" name="mdp" autocomplete="new-password" required minlength="8"><span class="aide">8 caractères minimum.</span></label>
         <!-- Liens à relier aux pages légales quand elles seront créées -->
-        <label class="case"><input type="checkbox" name="accord" required><span>J'accepte les <a href="#">conditions d'utilisation</a> et la <a href="#">politique de confidentialité</a>.</span></label>
+        <label class="case"><input type="checkbox" name="accord" required><span>J'accepte les <a href="cgv.html" target="_blank">conditions générales de vente</a> et la <a href="confidentialite.html" target="_blank">politique de confidentialité</a>.</span></label>
         <button class="btn" type="submit">Créer mon compte</button>
         <button type="button" class="lien-texte" data-vue="connexion">Déjà un compte ? Se connecter</button>
       </form>`,

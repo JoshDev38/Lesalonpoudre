@@ -74,7 +74,10 @@ Règles :
 
 ## Mentions obligatoires (France)
 
-Les liens « Mentions légales », « Conditions générales de vente » et « Livraison et retours » du pied de page pointent pour l'instant vers `#`. Avant le lancement, il faudra créer ces pages : mentions légales avec le SIRET de la micro-entreprise, l'hébergeur (Vercel) et le contact. Demande les informations à la propriétaire, ne les invente pas.
+Pages légales créées : `mentions-legales.html`, `cgv.html` (avec garanties légales et formulaire de rétractation), `confidentialite.html`.
+Elles sont reliées dans le pied de page de toutes les pages et dans la case à cocher de `compte.html`.
+Reste à compléter : le médiateur de la consommation (placeholder entre crochets dans `cgv.html`, article 10). Ne l'invente pas.
+Si le paiement, les prestataires ou les données collectées changent, mets à jour `cgv.html` et `confidentialite.html`.
 
 ## Idées pour la suite
 
