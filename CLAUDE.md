@@ -75,7 +75,7 @@ Règles :
 ## Mentions obligatoires (France)
 
 Pages légales créées : `mentions-legales.html`, `cgv.html` (avec garanties légales et formulaire de rétractation), `confidentialite.html`.
-Elles sont reliées dans le pied de page de toutes les pages et dans la case à cocher de `compte.html`.
+Elles sont reliées dans le pied de page de toutes les pages et dans la case à cocher de `compte.html`, sauf `cgv.html` : ses liens pointent vers `#` et la page est en noindex tant que le médiateur manque (remettre les liens `cgv.html` et retirer le noindex ensuite).
 Reste à compléter : le médiateur de la consommation (placeholder entre crochets dans `cgv.html`, article 10). Ne l'invente pas.
 Si le paiement, les prestataires ou les données collectées changent, mets à jour `cgv.html` et `confidentialite.html`.
 
