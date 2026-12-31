@@ -38,6 +38,20 @@ function horaires(jours) {
 
 module.exports = async (req, res) => {
   const q = req.query || {};
+  // DIAGNOSTIC TEMPORAIRE (à retirer) : réponse brute de Boxtal pour régler les réseaux
+  if (q.diag === "1") {
+    try {
+      const t = await obtenirJeton();
+      const chemin = { a: "/shipping/v3.1/parcel-point", b: "/shipping/v3.2/parcel-point-by-network" }[q.e] || "/shipping/v3.1/parcel-point";
+      const p = new URLSearchParams();
+      for (const k of ["countryIsoCode", "postalCode", "city", "street", "searchNetworks"]) if (q[k]) p.set(k, texte(q[k], 80));
+      const r = await fetch(`${HOTE}${chemin}?${p}`, { headers: { Authorization: "Bearer " + t, Accept: "application/json" } });
+      const brut = await r.text();
+      let resume = brut.slice(0, 1500);
+      try { const j = JSON.parse(brut); if (j.content) resume = { n: j.content.length, reseaux: j.content.map(x => (x.parcelPoint || {}).network || ((x.parcelPoint || {}).compatibleNetworks || []).join("+")), premier: j.content[0] }; } catch (e) {}
+      return res.status(200).json({ statut: r.status, resume });
+    } catch (e) { return res.status(200).json({ erreur: e.message, statut: e.statut }); }
+  }
   const pays = PAYS.includes(q.pays) ? q.pays : null;
   const transporteur = RESEAUX[q.transporteur] ? q.transporteur : null;
   const cp = texte(q.cp, 10);
@@ -66,8 +80,8 @@ module.exports = async (req, res) => {
         const l = p.location || {};
         return {
           id: texte(p.code, 40),
-          nom: texte(p.name, 120),
-          adresse: texte([l.number, l.street].filter(Boolean).join(" "), 160),
+          nom: texte(String(p.name || "").replace(/''/g, "'"), 120),
+          adresse: texte([l.number, l.street].filter(Boolean).join(" ").replace(/''/g, "'"), 160),
           cp: texte(l.postalCode, 10),
           ville: texte(l.city, 80),
           distance: Number(distance) || null,
