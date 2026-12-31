@@ -5,8 +5,8 @@
   (Settings > Environment Variables) sous les noms BOXTAL_ACCESS_KEY et BOXTAL_SECRET_KEY.
 */
 const HOTE = process.env.BOXTAL_API_URL || "https://api.boxtal.com";
-// Codes des réseaux chez Boxtal
-const RESEAUX = { "Mondial Relay": ["MONR"], "Chronopost": ["CHRP"] };
+// Codes des réseaux chez Boxtal, essayés dans l'ordre (2Shop = commerces Chronopost)
+const RESEAUX = { "Mondial Relay": ["MONR_NETWORK"], "Chronopost": ["CHRP_SHOP_ONLY_NETWORK", "CHRP_NETWORK"] };
 const PAYS = ["FR", "BE", "LU"];
 const JOURS = { MONDAY: "Lun", TUESDAY: "Mar", WEDNESDAY: "Mer", THURSDAY: "Jeu", FRIDAY: "Ven", SATURDAY: "Sam", SUNDAY: "Dim" };
 
@@ -38,50 +38,48 @@ function horaires(jours) {
 
 module.exports = async (req, res) => {
   const q = req.query || {};
-  // DIAGNOSTIC TEMPORAIRE (à retirer) : réponse brute de Boxtal pour régler les réseaux
-  if (q.diag === "1") {
-    try {
-      const t = await obtenirJeton();
-      const chemin = { a: "/shipping/v3.1/parcel-point", b: "/shipping/v3.2/parcel-point-by-network" }[q.e] || "/shipping/v3.1/parcel-point";
-      const p = new URLSearchParams();
-      for (const k of ["countryIsoCode", "postalCode", "city", "street", "searchNetworks"]) if (q[k]) p.set(k, texte(q[k], 80));
-      const r = await fetch(`${HOTE}${chemin}?${p}`, { headers: { Authorization: "Bearer " + t, Accept: "application/json" } });
-      const brut = await r.text();
-      let resume = brut.slice(0, 1500);
-      try { const j = JSON.parse(brut); if (j.content) resume = { n: j.content.length, reseaux: j.content.map(x => (x.parcelPoint || {}).network || ((x.parcelPoint || {}).compatibleNetworks || []).join("+")), premier: j.content[0] }; } catch (e) {}
-      return res.status(200).json({ statut: r.status, resume });
-    } catch (e) { return res.status(200).json({ erreur: e.message, statut: e.statut }); }
-  }
   const pays = PAYS.includes(q.pays) ? q.pays : null;
   const transporteur = RESEAUX[q.transporteur] ? q.transporteur : null;
   const cp = texte(q.cp, 10);
   const ville = texte(q.ville, 60);
   if (!pays || !transporteur || (!cp && !ville)) return res.status(400).json({ ok: false, erreur: "recherche" });
 
-  const params = new URLSearchParams({ countryIsoCode: pays });
-  if (cp) params.set("postalCode", cp);
-  if (ville) params.set("city", ville);
+  // La recherche de Boxtal est capricieuse selon les pays : on essaie le code postal seul,
+  // puis la ville seule, puis les deux, pour chaque réseau, jusqu'à trouver des points.
+  const essais = [];
+  for (const reseau of RESEAUX[transporteur]) {
+    if (cp) essais.push({ reseau, postalCode: cp });
+    if (ville) essais.push({ reseau, city: ville });
+    if (cp && ville) essais.push({ reseau, postalCode: cp, city: ville });
+  }
 
   try {
-    let essai = 0, r;
-    do {
-      const t = await obtenirJeton();
-      r = await fetch(`${HOTE}/shipping/v3.1/parcel-point?${params}`, { headers: { Authorization: "Bearer " + t, Accept: "application/json" } });
-      if (r.status === 401) jeton = null;
-    } while (r.status === 401 && ++essai < 2);
-    if (!r.ok) { console.error("relais", r.status, (await r.text()).slice(0, 300)); return res.status(502).json({ ok: false, erreur: "boxtal" }); }
-    const d = await r.json();
-    const voulus = RESEAUX[transporteur];
-    const tous = (d.content || []).map(x => ({ p: x.parcelPoint || x.parcelpoint || {}, distance: x.distanceFromSearchLocation }));
-    const points = tous
-      .filter(({ p }) => voulus.includes(p.network) && p.status !== "UNAVAILABLE")
+    let trouves = [];
+    for (const e of essais) {
+      const params = new URLSearchParams({ countryIsoCode: pays, searchNetworks: e.reseau });
+      if (e.postalCode) params.set("postalCode", e.postalCode);
+      if (e.city) params.set("city", e.city);
+      let r, tentative = 0;
+      do {
+        const t = await obtenirJeton();
+        r = await fetch(`${HOTE}/shipping/v3.2/parcel-point-by-network?${params}`, { headers: { Authorization: "Bearer " + t, Accept: "application/json" } });
+        if (r.status === 401) jeton = null;
+      } while (r.status === 401 && ++tentative < 2);
+      if (!r.ok) { console.error("relais", r.status, (await r.text()).slice(0, 300)); return res.status(502).json({ ok: false, erreur: "boxtal" }); }
+      const d = await r.json();
+      trouves = (d.content || []).map(x => ({ p: x.parcelPoint || x.parcelpoint || {}, distance: x.distanceFromSearchLocation }));
+      if (trouves.length) break;
+    }
+    const points = trouves
+      .sort((a, b) => (a.distance || 0) - (b.distance || 0))
       .slice(0, 15)
       .map(({ p, distance }) => {
         const l = p.location || {};
+        const propreNom = v => String(v || "").replace(/''/g, "'");
         return {
           id: texte(p.code, 40),
-          nom: texte(String(p.name || "").replace(/''/g, "'"), 120),
-          adresse: texte([l.number, l.street].filter(Boolean).join(" ").replace(/''/g, "'"), 160),
+          nom: texte(propreNom(p.name), 120),
+          adresse: texte(propreNom([l.number, l.street].filter(Boolean).join(" ")), 160),
           cp: texte(l.postalCode, 10),
           ville: texte(l.city, 80),
           distance: Number(distance) || null,
@@ -89,10 +87,8 @@ module.exports = async (req, res) => {
           reseau: transporteur,
         };
       });
-    // Aide au réglage : réseaux vus dans la réponse (sans donnée personnelle)
-    const reseauxVus = [...new Set(tous.map(({ p }) => p.network).filter(Boolean))];
     res.setHeader("Cache-Control", "public, max-age=600");
-    return res.status(200).json({ ok: true, points, reseauxVus });
+    return res.status(200).json({ ok: true, points });
   } catch (e) {
     console.error("relais", e.message, e.statut || "");
     return res.status(e.message === "config" ? 503 : 502).json({ ok: false, erreur: e.message === "config" ? "config" : "boxtal" });

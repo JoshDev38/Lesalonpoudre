@@ -179,7 +179,8 @@
       <div class="relais-recherche">
         <label for="relais-cp">Choisissez votre point relais ${esc(frais.transporteur)}</label>
         <div class="relais-ligne">
-          <input type="text" id="relais-cp" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="Code postal" value="${esc(choix.cpRecherche || "")}">
+          <input type="text" id="relais-cp" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="Code postal" aria-label="Code postal" value="${esc(choix.cpRecherche || "")}">
+          <input type="text" id="relais-ville" autocomplete="address-level2" maxlength="60" placeholder="Ville" aria-label="Ville" value="${esc(choix.villeRecherche || "")}">
           <button type="button" class="btn btn-petit" id="relais-chercher">Rechercher</button>
         </div>
         <div id="relais-resultats" aria-live="polite"></div>
@@ -191,18 +192,19 @@
     const champ = document.getElementById("relais-cp");
     const zoneR = document.getElementById("relais-resultats");
     const cp = champ.value.trim();
-    if (!cp) { zoneR.innerHTML = `<p class="message erreur">Indiquez votre code postal.</p>`; return; }
-    ecrireChoix({ ...choix, cpRecherche: cp });
+    const ville = document.getElementById("relais-ville").value.trim();
+    if (!cp || !ville) { zoneR.innerHTML = `<p class="message erreur">Indiquez votre code postal et votre ville.</p>`; return; }
+    ecrireChoix({ ...choix, cpRecherche: cp, villeRecherche: ville });
     const lignes = Object.entries(lirePanier()).map(([id, qte]) => ({ produit: PRODUITS.find(x => x.id === id), qte })).filter(l => l.produit && l.qte > 0);
     const frais = fraisLivraison(choix.pays, "relais", poidsColis(lignes));
     if (!frais) return;
     zoneR.innerHTML = `<p class="note">Recherche des points relais…</p>`;
     try {
-      const r = await fetch(`/api/relais?pays=${choix.pays}&transporteur=${encodeURIComponent(frais.transporteur)}&cp=${encodeURIComponent(cp)}`);
+      const r = await fetch(`/api/relais?pays=${choix.pays}&transporteur=${encodeURIComponent(frais.transporteur)}&cp=${encodeURIComponent(cp)}&ville=${encodeURIComponent(ville)}`);
       const d = await r.json();
       if (!r.ok || !d.ok) throw new Error();
       derniersPoints = d.points;
-      if (!d.points.length) { zoneR.innerHTML = `<p class="message erreur">Aucun point relais ${esc(frais.transporteur)} trouvé près de ce code postal. Essayez un code postal voisin.</p>`; return; }
+      if (!d.points.length) { zoneR.innerHTML = `<p class="message erreur">Aucun point relais ${esc(frais.transporteur)} trouvé près de cette adresse. Vérifiez l’orthographe de la ville ou essayez une ville voisine.</p>`; return; }
       zoneR.innerHTML = `<ul class="relais-liste">${d.points.map((p, i) => `
         <li><button type="button" class="relais-option" data-relais="${i}">
           <strong>${esc(p.nom)}</strong>
@@ -220,12 +222,12 @@
     try { c = JSON.parse(localStorage.getItem(CHOIX_CLE)) || {}; } catch (e) {}
     const pays = TARIFS_LIVRAISON[c.pays] ? c.pays : "FR";
     const mode = TARIFS_LIVRAISON[pays][c.mode] ? c.mode : "relais";
-    return { pays, mode, relais: c.relais || null, cpRecherche: c.cpRecherche || "" };
+    return { pays, mode, relais: c.relais || null, cpRecherche: c.cpRecherche || "", villeRecherche: c.villeRecherche || "" };
   }
   function ecrireChoix(c) { try { localStorage.setItem(CHOIX_CLE, JSON.stringify(c)); } catch (e) {} }
 
   zone.addEventListener("keydown", e => {
-    if (e.target.id === "relais-cp" && e.key === "Enter") { e.preventDefault(); chercherRelais(); }
+    if ((e.target.id === "relais-cp" || e.target.id === "relais-ville") && e.key === "Enter") { e.preventDefault(); chercherRelais(); }
   });
   zone.addEventListener("change", e => {
     if (e.target.id === "pays") { ecrireChoix({ ...lireChoix(), pays: e.target.value }); afficher(); }
