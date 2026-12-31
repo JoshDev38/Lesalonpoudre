@@ -40,6 +40,10 @@ module.exports = async (req, res) => {
 
   // Point relais choisi sur la carte (sera rempli quand la carte Boxtal sera branchée)
   const r = d.relais || {};
+  // Une fois Boxtal branché, le point relais est obligatoire et doit être du bon réseau
+  if (mode === "relais" && process.env.BOXTAL_ACCESS_KEY && (!r.id || r.reseau !== frais.transporteur)) {
+    return res.status(400).json({ ok: false, erreur: "relais" });
+  }
   const relais = mode === "relais" && r.id ? {
     relais_id: propre(r.id, 40), relais_nom: propre(r.nom, 120),
     relais_adresse: propre([r.adresse, r.cp, r.ville].filter(Boolean).join(", "), 300),

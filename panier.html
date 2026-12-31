@@ -151,7 +151,7 @@
             ${frais || fraisLivraison(choix.pays, "relais", poids) ? modes : ""}
           </fieldset>
           ${frais ? "" : `<p class="message erreur">Votre colis dépasse 2 kg. Écrivez-moi à <a href="mailto:lesalonpoudre@gmail.com">lesalonpoudre@gmail.com</a> et je vous proposerai une solution de livraison.</p>`}
-          ${frais && choix.mode === "relais" ? `<p class="note">Vous choisirez votre point relais ${esc(frais.transporteur)} juste avant le paiement. <em>[Carte des points relais en cours d’installation.]</em></p>` : ""}
+          ${frais && choix.mode === "relais" ? blocRelais(choix, frais) : ""}
           <div class="recap-ligne"><span>Livraison</span><span>${frais ? esc(formatPrix(frais.prix)) : "–"}</span></div>
           <div class="recap-total"><span>Total</span><span>${esc(totalTexte)}</span></div>
           <label class="case"><input type="checkbox" id="cgv"><span>J’ai lu et j’accepte les <a href="#">conditions générales de vente</a>.</span></label>
@@ -162,16 +162,71 @@
       </div>`;
   }
 
+  function relaisValide(choix, frais) {
+    const r = choix.relais;
+    return r && r.id && r.pays === choix.pays && r.reseau === frais.transporteur ? r : null;
+  }
+  function blocRelais(choix, frais) {
+    const r = relaisValide(choix, frais);
+    if (r) return `
+      <div class="relais-choisi">
+        <span class="relais-titre">Votre point relais ${esc(frais.transporteur)}</span>
+        <strong>${esc(r.nom)}</strong>
+        <span>${esc(r.adresse)}, ${esc(r.cp)} ${esc(r.ville)}</span>
+        <button type="button" class="lien" id="relais-changer">Changer de point relais</button>
+      </div>`;
+    return `
+      <div class="relais-recherche">
+        <label for="relais-cp">Choisissez votre point relais ${esc(frais.transporteur)}</label>
+        <div class="relais-ligne">
+          <input type="text" id="relais-cp" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="Code postal" value="${esc(choix.cpRecherche || "")}">
+          <button type="button" class="btn btn-petit" id="relais-chercher">Rechercher</button>
+        </div>
+        <div id="relais-resultats" aria-live="polite"></div>
+      </div>`;
+  }
+  let derniersPoints = [];
+  async function chercherRelais() {
+    const choix = lireChoix();
+    const champ = document.getElementById("relais-cp");
+    const zoneR = document.getElementById("relais-resultats");
+    const cp = champ.value.trim();
+    if (!cp) { zoneR.innerHTML = `<p class="message erreur">Indiquez votre code postal.</p>`; return; }
+    ecrireChoix({ ...choix, cpRecherche: cp });
+    const lignes = Object.entries(lirePanier()).map(([id, qte]) => ({ produit: PRODUITS.find(x => x.id === id), qte })).filter(l => l.produit && l.qte > 0);
+    const frais = fraisLivraison(choix.pays, "relais", poidsColis(lignes));
+    if (!frais) return;
+    zoneR.innerHTML = `<p class="note">Recherche des points relais…</p>`;
+    try {
+      const r = await fetch(`/api/relais?pays=${choix.pays}&transporteur=${encodeURIComponent(frais.transporteur)}&cp=${encodeURIComponent(cp)}`);
+      const d = await r.json();
+      if (!r.ok || !d.ok) throw new Error();
+      derniersPoints = d.points;
+      if (!d.points.length) { zoneR.innerHTML = `<p class="message erreur">Aucun point relais ${esc(frais.transporteur)} trouvé près de ce code postal. Essayez un code postal voisin.</p>`; return; }
+      zoneR.innerHTML = `<ul class="relais-liste">${d.points.map((p, i) => `
+        <li><button type="button" class="relais-option" data-relais="${i}">
+          <strong>${esc(p.nom)}</strong>
+          <span>${esc(p.adresse)}, ${esc(p.cp)} ${esc(p.ville)}${p.distance ? " · " + (p.distance >= 1000 ? (p.distance / 1000).toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + " km" : Math.round(p.distance) + " m") : ""}</span>
+          ${p.horaires ? `<span class="relais-horaires">${esc(p.horaires)}</span>` : ""}
+        </button></li>`).join("")}</ul>`;
+    } catch (e) {
+      zoneR.innerHTML = `<p class="message erreur">La recherche des points relais n’a pas fonctionné. Réessayez dans un instant.</p>`;
+    }
+  }
+
   const CHOIX_CLE = "lesalonpoudre-livraison";
   function lireChoix() {
     let c = {};
     try { c = JSON.parse(localStorage.getItem(CHOIX_CLE)) || {}; } catch (e) {}
     const pays = TARIFS_LIVRAISON[c.pays] ? c.pays : "FR";
     const mode = TARIFS_LIVRAISON[pays][c.mode] ? c.mode : "relais";
-    return { pays, mode };
+    return { pays, mode, relais: c.relais || null, cpRecherche: c.cpRecherche || "" };
   }
   function ecrireChoix(c) { try { localStorage.setItem(CHOIX_CLE, JSON.stringify(c)); } catch (e) {} }
 
+  zone.addEventListener("keydown", e => {
+    if (e.target.id === "relais-cp" && e.key === "Enter") { e.preventDefault(); chercherRelais(); }
+  });
   zone.addEventListener("change", e => {
     if (e.target.id === "pays") { ecrireChoix({ ...lireChoix(), pays: e.target.value }); afficher(); }
     else if (e.target.name === "mode") { ecrireChoix({ ...lireChoix(), mode: e.target.value }); afficher(); }
@@ -180,17 +235,23 @@
   async function payer(bouton) {
     const msg = document.getElementById("paiement-msg");
     const dire = (texte) => { msg.innerHTML = ""; const p = document.createElement("p"); p.className = "message erreur"; p.textContent = texte; msg.appendChild(p); };
+    const choix = lireChoix();
+    const lignes = Object.entries(lirePanier()).map(([id, qte]) => ({ produit: PRODUITS.find(x => x.id === id), qte })).filter(l => l.produit && l.qte > 0);
+    const frais = fraisLivraison(choix.pays, choix.mode, poidsColis(lignes));
+    const relais = choix.mode === "relais" && frais ? relaisValide(choix, frais) : null;
+    if (choix.mode === "relais" && !relais) return dire("Merci de choisir votre point relais avant de passer au paiement.");
     if (!document.getElementById("cgv").checked) return dire("Merci d’accepter les conditions générales de vente pour continuer.");
     bouton.disabled = true; bouton.textContent = "Ouverture du paiement…";
     try {
       const r = await fetch("/api/paiement", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ panier: lirePanier(), ...lireChoix(), cgv: true }),
+        body: JSON.stringify({ panier: lirePanier(), pays: choix.pays, mode: choix.mode, relais, cgv: true }),
       });
       const d = await r.json().catch(() => ({}));
       if (r.ok && d.url) { window.location.href = d.url; return; }
       dire(d.erreur === "stock" ? `Désolée, « ${d.produit} » n’est plus disponible.`
         : d.erreur === "poids" ? "Votre colis dépasse 2 kg : écrivez-moi et je vous proposerai une solution."
+        : d.erreur === "relais" ? "Merci de choisir à nouveau votre point relais."
         : "Le paiement n’a pas pu s’ouvrir. Réessayez dans un instant ou écrivez-moi à lesalonpoudre@gmail.com.");
     } catch (e) {
       dire("Le paiement n’a pas pu s’ouvrir. Vérifiez votre connexion et réessayez.");
@@ -202,6 +263,13 @@
     const b = e.target.closest("button");
     if (!b) return;
     if (b.id === "payer") return payer(b);
+    if (b.id === "relais-chercher") return chercherRelais();
+    if (b.id === "relais-changer") { ecrireChoix({ ...lireChoix(), relais: null }); afficher(); return; }
+    if (b.dataset.relais) {
+      const p = derniersPoints[Number(b.dataset.relais)];
+      if (p) { ecrireChoix({ ...lireChoix(), relais: { ...p, pays: lireChoix().pays } }); afficher(); }
+      return;
+    }
     const panier = lirePanier();
     if (b.dataset.plus) panier[b.dataset.plus] = (panier[b.dataset.plus] || 0) + 1;
     else if (b.dataset.moins) panier[b.dataset.moins] = Math.max(0, (panier[b.dataset.moins] || 0) - 1);
