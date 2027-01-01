@@ -11,7 +11,7 @@ const TARIFS_LIVRAISON = {
     relais:   [[500, 4.99, "Mondial Relay"], [1000, 5.90, "Chronopost"], [2000, 6.50, "Chronopost"]],
   },
   LU: {
-    relais:   [[500, 4.99, "Mondial Relay"], [1000, 6.10, "Mondial Relay"], [2000, 7.40, "Chronopost"]],
+    relais:   [[500, 4.99, "Mondial Relay"], [1000, 6.10, "Mondial Relay"], [2000, 9.90, "Mondial Relay"]],
   },
 };
 
