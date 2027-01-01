@@ -83,6 +83,8 @@ module.exports = async (req, res) => {
           cp: texte(l.postalCode, 10),
           ville: texte(l.city, 80),
           distance: Number(distance) || null,
+          lat: Number(l.position && l.position.latitude) || null,
+          lng: Number(l.position && l.position.longitude) || null,
           horaires: horaires(p.openingDays),
           reseau: transporteur,
         };

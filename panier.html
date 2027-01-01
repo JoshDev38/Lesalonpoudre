@@ -205,15 +205,64 @@
       if (!r.ok || !d.ok) throw new Error();
       derniersPoints = d.points;
       if (!d.points.length) { zoneR.innerHTML = `<p class="message erreur">Aucun point relais ${esc(frais.transporteur)} trouvé près de cette adresse. Vérifiez l’orthographe de la ville ou essayez une ville voisine.</p>`; return; }
-      zoneR.innerHTML = `<ul class="relais-liste">${d.points.map((p, i) => `
-        <li><button type="button" class="relais-option" data-relais="${i}">
-          <strong>${esc(p.nom)}</strong>
-          <span>${esc(p.adresse)}, ${esc(p.cp)} ${esc(p.ville)}${p.distance ? " · " + (p.distance >= 1000 ? (p.distance / 1000).toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + " km" : Math.round(p.distance) + " m") : ""}</span>
-          ${p.horaires ? `<span class="relais-horaires">${esc(p.horaires)}</span>` : ""}
-        </button></li>`).join("")}</ul>`;
+      afficherResultats();
     } catch (e) {
       zoneR.innerHTML = `<p class="message erreur">La recherche des points relais n’a pas fonctionné. Réessayez dans un instant.</p>`;
     }
+  }
+
+  const distanceTexte = d => d ? (d >= 1000 ? (d / 1000).toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + " km" : Math.round(d) + " m") : "";
+  function vueRelais() { try { return localStorage.getItem("lesalonpoudre-vue-relais") === "carte" ? "carte" : "liste"; } catch (e) { return "liste"; } }
+  function afficherResultats() {
+    const zoneR = document.getElementById("relais-resultats");
+    if (!zoneR) return;
+    const vue = vueRelais();
+    const bascule = `<div class="relais-vues" role="group" aria-label="Affichage des points relais">
+        <button type="button" data-vue="liste" aria-pressed="${vue === "liste"}">Liste</button>
+        <button type="button" data-vue="carte" aria-pressed="${vue === "carte"}">Carte</button>
+      </div>`;
+    if (vue === "carte") {
+      zoneR.innerHTML = bascule + `<div id="relais-carte" class="relais-carte" role="region" aria-label="Carte des points relais"></div><p class="note">Touchez un repère pour voir le point relais et le choisir.</p>`;
+      dessinerCarte();
+      return;
+    }
+    zoneR.innerHTML = bascule + `<ul class="relais-liste">${derniersPoints.map((p, i) => `
+        <li><button type="button" class="relais-option" data-relais="${i}">
+          <strong><span class="relais-num">${i + 1}</span> ${esc(p.nom)}</strong>
+          <span>${esc(p.adresse)}, ${esc(p.cp)} ${esc(p.ville)}${p.distance ? " · " + distanceTexte(p.distance) : ""}</span>
+          ${p.horaires ? `<span class="relais-horaires">${esc(p.horaires)}</span>` : ""}
+        </button></li>`).join("")}</ul>`;
+  }
+  let leafletPret = null;
+  function chargerLeaflet() {
+    if (window.L) return Promise.resolve();
+    if (leafletPret) return leafletPret;
+    leafletPret = new Promise((ok, ko) => {
+      const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "vendor/leaflet/leaflet.css"; document.head.appendChild(css);
+      const js = document.createElement("script"); js.src = "vendor/leaflet/leaflet.js"; js.onload = ok; js.onerror = ko; document.head.appendChild(js);
+    });
+    return leafletPret;
+  }
+  async function dessinerCarte() {
+    const el = document.getElementById("relais-carte");
+    try { await chargerLeaflet(); } catch (e) { el.innerHTML = `<p class="message erreur">La carte n’a pas pu s’afficher. Utilisez la liste.</p>`; return; }
+    if (!document.body.contains(el)) return;
+    const points = derniersPoints.map((p, i) => ({ p, i })).filter(({ p }) => p.lat && p.lng);
+    if (!points.length) { el.innerHTML = `<p class="message erreur">Pas de position disponible pour ces points. Utilisez la liste.</p>`; return; }
+    const carte = L.map(el, { scrollWheelZoom: false });
+    carte.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(carte);
+    const limites = [];
+    points.forEach(({ p, i }) => {
+      const icone = L.divIcon({ className: "relais-repere", html: `<span>${i + 1}</span>`, iconSize: [28, 28], iconAnchor: [14, 14], popupAnchor: [0, -14] });
+      L.marker([p.lat, p.lng], { icon: icone, title: p.nom, keyboard: true }).addTo(carte).bindPopup(`
+        <div class="relais-popup"><strong>${esc(p.nom)}</strong><span>${esc(p.adresse)}, ${esc(p.cp)} ${esc(p.ville)}</span>
+        ${p.distance ? `<span>${distanceTexte(p.distance)}</span>` : ""}
+        ${p.horaires ? `<span class="relais-horaires">${esc(p.horaires)}</span>` : ""}
+        <button type="button" class="btn btn-petit" data-relais="${i}">Choisir ce point relais</button></div>`, { maxWidth: 260 });
+      limites.push([p.lat, p.lng]);
+    });
+    carte.fitBounds(limites, { padding: [24, 24], maxZoom: 15 });
   }
 
   const CHOIX_CLE = "lesalonpoudre-livraison";
@@ -266,6 +315,7 @@
     if (!b) return;
     if (b.id === "payer") return payer(b);
     if (b.id === "relais-chercher") return chercherRelais();
+    if (b.dataset.vue) { try { localStorage.setItem("lesalonpoudre-vue-relais", b.dataset.vue); } catch (e) {} afficherResultats(); return; }
     if (b.id === "relais-changer") { ecrireChoix({ ...lireChoix(), relais: null }); afficher(); return; }
     if (b.dataset.relais) {
       const p = derniersPoints[Number(b.dataset.relais)];
