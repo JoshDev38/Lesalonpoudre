@@ -46,7 +46,7 @@ module.exports = async (req, res) => {
   }
   const relais = mode === "relais" && r.id ? {
     relais_id: propre(r.id, 40), relais_nom: propre(r.nom, 120),
-    relais_adresse: propre([r.adresse, r.cp, r.ville].filter(Boolean).join(", "), 300),
+    relais_adresse: propre([r.adresse, [r.cp, r.ville].filter(Boolean).join(" ")].filter(Boolean).join(", "), 300),
   } : {};
 
   const infos = {
