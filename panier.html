@@ -200,7 +200,7 @@
     if (!frais) return;
     zoneR.innerHTML = `<p class="note">Recherche des points relais…</p>`;
     try {
-      const r = await fetch(`/api/relais?pays=${choix.pays}&transporteur=${encodeURIComponent(frais.transporteur)}&cp=${encodeURIComponent(cp)}&ville=${encodeURIComponent(ville)}`);
+      const r = await fetch(`/api/relais?pays=${choix.pays}&transporteur=${encodeURIComponent(frais.transporteur)}&cp=${encodeURIComponent(cp)}&ville=${encodeURIComponent(ville)}&v=2`);
       const d = await r.json();
       if (!r.ok || !d.ok) throw new Error();
       derniersPoints = d.points;

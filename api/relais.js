@@ -89,7 +89,7 @@ module.exports = async (req, res) => {
           reseau: transporteur,
         };
       });
-    res.setHeader("Cache-Control", "public, max-age=600");
+    res.setHeader("Cache-Control", "private, max-age=300");
     return res.status(200).json({ ok: true, points });
   } catch (e) {
     console.error("relais", e.message, e.statut || "");
